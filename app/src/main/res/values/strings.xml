@@ -2,7 +2,7 @@
     <string name="app_name">Carlos Gamer Hub</string>
     <string name="brand_wordmark">CARLOS GAMER HUB</string>
     <string name="brand_tagline">PLAY SMARTER. TUNE BETTER.</string>
-    <string name="app_version_value">1.0.0</string>
+    <string name="app_version_value">1.1.0</string>
 
     <!-- Bottom Navigation -->
     <string name="nav_home">Home</string>
@@ -47,6 +47,10 @@
     <string name="label_sync_failed">Unable to reach feeds. Showing cached data.</string>
     <string name="empty_generic_title">Nothing here yet</string>
     <string name="empty_feeds_desc">Pull live articles from public gaming feeds when online.</string>
+    <string name="filter_empty_title">No articles match this filter</string>
+    <string name="filter_empty_desc">%1$d articles are cached. Switch filter or reset to view all reports.</string>
+    <string name="action_show_all">Show All</string>
+    <string name="picker_search_hint">Search model, socket, VRAM…</string>
 
     <!-- Home Dashboard -->
     <string name="home_greeting">Welcome back, Commander</string>

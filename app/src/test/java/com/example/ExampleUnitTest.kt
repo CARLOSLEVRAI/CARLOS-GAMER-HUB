@@ -86,4 +86,14 @@ class ExampleUnitTest {
         assertEquals(CrackStatus.CRACKED, RssParser.inferCrackStatusFromHeadline("Report: title has been cracked after two years", ""))
         assertEquals(CrackStatus.UNKNOWN, RssParser.inferCrackStatusFromHeadline("Developer discusses anti-piracy philosophy", ""))
     }
+
+    @Test
+    fun `expanded hardware catalog contains broad cpu and gpu lineup`() {
+        assertTrue("Expected at least 60 CPUs, got ${HardwareCatalog.cpus.size}", HardwareCatalog.cpus.size >= 60)
+        assertTrue("Expected at least 70 GPUs, got ${HardwareCatalog.gpus.size}", HardwareCatalog.gpus.size >= 70)
+        assertNotNull(HardwareCatalog.findById("cpu_r9_9950x3d"))
+        assertNotNull(HardwareCatalog.findById("gpu_rtx_5070ti"))
+        assertNotNull(HardwareCatalog.findById("gpu_rx_9070"))
+        assertNotNull(HardwareCatalog.findById("gpu_arc_b570"))
+    }
 }

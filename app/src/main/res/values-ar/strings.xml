@@ -2,7 +2,7 @@
     <string name="app_name">Carlos Gamer Hub</string>
     <string name="brand_wordmark">CARLOS GAMER HUB</string>
     <string name="brand_tagline">العب بذكاء. اضبط أداءك بدقة.</string>
-    <string name="app_version_value">1.0.0</string>
+    <string name="app_version_value">1.1.0</string>
 
     <!-- Bottom Navigation -->
     <string name="nav_home">الرئيسية</string>
@@ -47,6 +47,10 @@
     <string name="label_sync_failed">تعذر الوصول إلى المصادر. يتم عرض البيانات المخزنة مؤقتاً.</string>
     <string name="empty_generic_title">لا يوجد محتوى حالياً</string>
     <string name="empty_feeds_desc">اجلب أحدث المقالات من مصادر الألعاب العامة عند توفر الاتصال.</string>
+    <string name="filter_empty_title">لا توجد مقالات تطابق هذا الفلتر</string>
+    <string name="filter_empty_desc">يوجد %1$d مقال مخزن. غيّر الفلتر أو اعرض الكل لمشاهدة جميع التقارير.</string>
+    <string name="action_show_all">عرض الكل</string>
+    <string name="picker_search_hint">ابحث بالموديل أو المقبس أو VRAM…</string>
 
     <!-- Home Dashboard -->
     <string name="home_greeting">أهلاً بك يا بطل</string>

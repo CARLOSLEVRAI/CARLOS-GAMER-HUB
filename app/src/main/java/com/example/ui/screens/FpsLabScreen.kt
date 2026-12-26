@@ -509,43 +509,97 @@ fun HardwarePickerDialog(
     onDismiss: () -> Unit,
     onSelect: (HardwarePart) -> Unit
 ) {
+    var search by remember { mutableStateOf("") }
+    var selectedBrand by remember { mutableStateOf("All") }
+
+    val brands = remember(parts) {
+        listOf("All") + parts.map { it.brand }.distinct().sorted()
+    }
+
+    val filtered = remember(parts, search, selectedBrand) {
+        val q = search.trim().lowercase()
+        parts.filter { part ->
+            val matchBrand = selectedBrand == "All" || part.brand == selectedBrand
+            val matchQ = q.isBlank() ||
+                "${part.brand} ${part.name} ${part.socket.orEmpty()} ${part.chipset.orEmpty()} ${part.vramGb?.let { "${it}gb" }.orEmpty()}"
+                    .lowercase().contains(q)
+            matchBrand && matchQ
+        }
+    }
+
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = MaterialTheme.colorScheme.surface,
-        title = { Text(title, style = MaterialTheme.typography.titleLarge) },
+        title = {
+            Column {
+                Text(title, style = MaterialTheme.typography.titleLarge)
+                Text(
+                    text = "${filtered.size} / ${parts.size}",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = ElectricBlueBright
+                )
+            }
+        },
         text = {
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(parts, key = { it.id }) { part ->
-                    val selected = part.id == selectedId
-                    Surface(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 52.dp)
-                            .clip(MaterialTheme.shapes.small)
-                            .clickable { onSelect(part) },
-                        shape = MaterialTheme.shapes.small,
-                        color = if (selected) ElectricBlueSubtle else MaterialTheme.colorScheme.surfaceVariant,
-                        border = BorderStroke(1.dp, if (selected) ElectricBlue else MaterialTheme.colorScheme.outline)
-                    ) {
-                        Column(modifier = Modifier.padding(12.dp)) {
-                            Text(
-                                text = "${part.brand} ${part.name}",
-                                style = MaterialTheme.typography.titleSmall,
-                                color = if (selected) ElectricBlueBright else MaterialTheme.colorScheme.onSurface
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                androidx.compose.material3.OutlinedTextField(
+                    value = search,
+                    onValueChange = { search = it },
+                    singleLine = true,
+                    placeholder = { Text(stringResource(R.string.picker_search_hint), style = MaterialTheme.typography.bodySmall) },
+                    shape = MaterialTheme.shapes.small,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("hardware_picker_search")
+                )
+                if (brands.size > 2) {
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        items(brands) { brand ->
+                            FilterChipPill(
+                                label = if (brand == "All") stringResource(R.string.cat_all) else brand,
+                                selected = selectedBrand == brand,
+                                onClick = { selectedBrand = brand }
                             )
-                            val meta = buildList {
-                                part.socket?.let { add(it) }
-                                part.ramType?.let { add(it) }
-                                part.formFactor?.let { add(it) }
-                                part.vramGb?.let { add("${it}GB VRAM") }
-                                part.capacityGb?.let { add("${it}GB") }
-                                part.cores?.let { add("${it}C/${part.threads ?: it}T") }
-                                part.tdpWatts?.let { add("${it}W TDP") }
-                                part.wattage?.let { add("${it}W ${part.efficiencyRating.orEmpty()}".trim()) }
-                                part.speedLabel?.let { add(it) }
-                            }.joinToString(" • ")
-                            if (meta.isNotBlank()) {
-                                Text(meta, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
+                LazyColumn(
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.heightIn(max = 360.dp)
+                ) {
+                    items(filtered, key = { it.id }) { part ->
+                        val selected = part.id == selectedId
+                        Surface(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 52.dp)
+                                .clip(MaterialTheme.shapes.small)
+                                .clickable { onSelect(part) },
+                            shape = MaterialTheme.shapes.small,
+                            color = if (selected) ElectricBlueSubtle else MaterialTheme.colorScheme.surfaceVariant,
+                            border = BorderStroke(1.dp, if (selected) ElectricBlue else MaterialTheme.colorScheme.outline)
+                        ) {
+                            Column(modifier = Modifier.padding(12.dp)) {
+                                Text(
+                                    text = "${part.brand} ${part.name}",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = if (selected) ElectricBlueBright else MaterialTheme.colorScheme.onSurface
+                                )
+                                val meta = buildList {
+                                    part.socket?.let { add(it) }
+                                    part.ramType?.let { add(it) }
+                                    part.formFactor?.let { add(it) }
+                                    part.vramGb?.let { add("${it}GB VRAM") }
+                                    part.capacityGb?.let { add("${it}GB") }
+                                    part.cores?.let { add("${it}C/${part.threads ?: it}T") }
+                                    part.tdpWatts?.let { add("${it}W TDP") }
+                                    part.wattage?.let { add("${it}W ${part.efficiencyRating.orEmpty()}".trim()) }
+                                    part.speedLabel?.let { add(it) }
+                                    add("${part.year}")
+                                }.joinToString(" • ")
+                                if (meta.isNotBlank()) {
+                                    Text(meta, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
                             }
                         }
                     }

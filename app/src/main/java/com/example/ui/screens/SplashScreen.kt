@@ -90,39 +90,44 @@ fun SplashScreen(onFinished: () -> Unit) {
         ) {
             Box(
                 modifier = Modifier
-                    .size(116.dp)
+                    .size(188.dp)
                     .clip(CircleShape)
-                    .border(2.dp, ElectricBlue.copy(alpha = 0.7f), CircleShape)
-                    .background(Color(0xFF010609)),
+                    .border(
+                        width = 3.dp,
+                        brush = Brush.sweepGradient(
+                            listOf(
+                                ElectricBlue,
+                                com.example.ui.theme.CyanAccent,
+                                com.example.ui.theme.CrownGold,
+                                ElectricBlue
+                            )
+                        ),
+                        shape = CircleShape
+                    )
+                    .background(Color(0xFF010001)),
                 contentAlignment = Alignment.Center
             ) {
                 Image(
                     painter = painterResource(R.drawable.ic_cg_foreground),
                     contentDescription = stringResource(R.string.brand_wordmark),
                     contentScale = ContentScale.Crop,
-                    modifier = Modifier.size(104.dp)
+                    modifier = Modifier
+                        .size(180.dp)
+                        .clip(CircleShape)
                 )
             }
-            Spacer(Modifier.height(24.dp))
-            Text(
-                text = stringResource(R.string.brand_wordmark),
-                style = MaterialTheme.typography.displayMedium.copy(letterSpacing = 2.sp),
-                color = MaterialTheme.colorScheme.onBackground,
-                fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.Center
-            )
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(22.dp))
             Text(
                 text = stringResource(R.string.brand_tagline),
                 style = MaterialTheme.typography.labelLarge.copy(letterSpacing = 1.6.sp),
-                color = ElectricBlueBright,
+                color = com.example.ui.theme.CrownGoldBright,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.alpha(alpha.value.coerceAtLeast(0.4f))
+                modifier = Modifier.alpha(alpha.value.coerceAtLeast(0.55f))
             )
-            Spacer(Modifier.height(34.dp))
+            Spacer(Modifier.height(28.dp))
             LinearProgressIndicator(
-                color = ElectricBlue,
-                trackColor = ElectricBlue.copy(alpha = 0.18f),
+                color = ElectricBlueBright,
+                trackColor = com.example.ui.theme.CrownGold.copy(alpha = 0.22f),
                 modifier = Modifier
                     .fillMaxWidth(0.55f)
                     .height(3.dp)

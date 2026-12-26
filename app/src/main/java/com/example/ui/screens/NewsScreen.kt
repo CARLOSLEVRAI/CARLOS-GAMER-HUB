@@ -216,13 +216,24 @@ fun NewsScreen(
             ) {
                 repeat(4) { ShimmerPulseCard(height = 104.dp) }
             }
-        } else if (filtered.isEmpty()) {
+        } else if (articles.isEmpty()) {
             EmptyStateView(
                 title = stringResource(R.string.news_empty_title),
                 description = stringResource(R.string.news_empty_desc),
                 icon = Icons.Outlined.Newspaper,
                 actionLabel = stringResource(R.string.action_refresh),
                 onAction = onRefresh
+            )
+        } else if (filtered.isEmpty()) {
+            EmptyStateView(
+                title = stringResource(R.string.filter_empty_title),
+                description = stringResource(R.string.filter_empty_desc, articles.size),
+                icon = Icons.Outlined.Newspaper,
+                actionLabel = stringResource(R.string.action_show_all),
+                onAction = {
+                    selectedCategory = "all"
+                    query = ""
+                }
             )
         } else {
             LazyColumn(

@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.FilterListOff
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Shield
@@ -43,9 +44,9 @@ import com.example.ui.components.FilterChipPill
 import com.example.ui.components.InfoNoticeBanner
 import com.example.ui.components.ShimmerPulseCard
 import com.example.ui.components.SubScreenTopBar
+import com.example.ui.theme.CrownGold
+import com.example.ui.theme.CrownGoldSubtle
 import com.example.ui.theme.ElectricBlue
-import com.example.ui.theme.StatusDanger
-import com.example.ui.theme.StatusDangerContainer
 import com.example.util.FormatUtils
 
 @Composable
@@ -63,14 +64,26 @@ fun CrackWatchScreen(
 
     val filters = listOf(
         "all" to R.string.cat_all,
+        "denuvo" to R.string.cat_denuvo,
+        "preservation" to R.string.cat_preservation,
+        "anti_piracy" to R.string.cat_anti_piracy,
         "cracked" to R.string.crack_status_cracked,
         "not_cracked" to R.string.crack_status_not_cracked,
         "unconfirmed" to R.string.crack_status_unconfirmed,
         "drm_free" to R.string.crack_status_drm_free,
-        "unknown" to R.string.crack_status_unknown,
-        "denuvo" to R.string.cat_denuvo,
-        "preservation" to R.string.cat_preservation
+        "unknown" to R.string.crack_status_unknown
     )
+
+    val countsByFilter = remember(articles) {
+        val map = mutableMapOf<String, Int>()
+        map["all"] = articles.size
+        articles.forEach { a ->
+            val inferred = RssParser.inferCrackStatusFromHeadline(a.title, a.summary).value
+            map[inferred] = (map[inferred] ?: 0) + 1
+            map[a.category] = (map[a.category] ?: 0) + 1
+        }
+        map
+    }
 
     val filtered = remember(articles, query, selectedFilter) {
         val q = query.trim().lowercase()
@@ -110,8 +123,8 @@ fun CrackWatchScreen(
 
         InfoNoticeBanner(
             text = stringResource(R.string.crack_policy_banner),
-            accent = StatusDanger,
-            background = StatusDangerContainer,
+            accent = CrownGold,
+            background = CrownGoldSubtle,
             icon = Icons.Outlined.Shield,
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
         )
@@ -147,8 +160,14 @@ fun CrackWatchScreen(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             items(filters) { (key, res) ->
+                val count = countsByFilter[key] ?: 0
+                val chipLabel = if (articles.isNotEmpty() && count > 0) {
+                    "${stringResource(res)} ($count)"
+                } else {
+                    stringResource(res)
+                }
                 FilterChipPill(
-                    label = stringResource(res),
+                    label = chipLabel,
                     selected = selectedFilter == key,
                     onClick = { selectedFilter = key }
                 )
@@ -157,34 +176,50 @@ fun CrackWatchScreen(
 
         Spacer(Modifier.height(4.dp))
 
-        if (isRefreshing && articles.isEmpty()) {
-            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                repeat(3) { ShimmerPulseCard(height = 108.dp) }
+        when {
+            isRefreshing && articles.isEmpty() -> {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    repeat(3) { ShimmerPulseCard(height = 108.dp) }
+                }
             }
-        } else if (filtered.isEmpty()) {
-            EmptyStateView(
-                title = stringResource(R.string.crack_empty_title),
-                description = stringResource(R.string.crack_empty_desc),
-                icon = Icons.Outlined.Shield,
-                actionLabel = stringResource(R.string.action_refresh),
-                onAction = onRefresh
-            )
-        } else {
-            LazyColumn(
-                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 24.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                items(filtered, key = { it.id }) { report ->
-                    val status = RssParser.inferCrackStatusFromHeadline(report.title, report.summary)
-                    ArticleRowCard(
-                        article = report,
-                        onClick = { onArticleClick(report) },
-                        onBookmark = { onToggleBookmark(report) },
-                        onShare = {
-                            FormatUtils.shareText(context, report.title, "${report.title}\n${report.sourceName}\n${report.url}")
-                        },
-                        extraBadge = { CrackStatusPill(status) }
-                    )
+            articles.isEmpty() -> {
+                EmptyStateView(
+                    title = stringResource(R.string.crack_empty_title),
+                    description = stringResource(R.string.crack_empty_desc),
+                    icon = Icons.Outlined.Shield,
+                    actionLabel = stringResource(R.string.action_refresh),
+                    onAction = onRefresh
+                )
+            }
+            filtered.isEmpty() -> {
+                EmptyStateView(
+                    title = stringResource(R.string.filter_empty_title),
+                    description = stringResource(R.string.filter_empty_desc, articles.size),
+                    icon = Icons.Outlined.FilterListOff,
+                    actionLabel = stringResource(R.string.action_show_all),
+                    onAction = {
+                        selectedFilter = "all"
+                        query = ""
+                    }
+                )
+            }
+            else -> {
+                LazyColumn(
+                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 24.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    items(filtered, key = { it.id }) { report ->
+                        val status = RssParser.inferCrackStatusFromHeadline(report.title, report.summary)
+                        ArticleRowCard(
+                            article = report,
+                            onClick = { onArticleClick(report) },
+                            onBookmark = { onToggleBookmark(report) },
+                            onShare = {
+                                FormatUtils.shareText(context, report.title, "${report.title}\n${report.sourceName}\n${report.url}")
+                            },
+                            extraBadge = { CrackStatusPill(status) }
+                        )
+                    }
                 }
             }
         }

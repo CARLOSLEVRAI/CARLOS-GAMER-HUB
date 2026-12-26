@@ -175,13 +175,24 @@ fun HardwareNewsScreen(
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 repeat(3) { ShimmerPulseCard(height = 104.dp) }
             }
-        } else if (filtered.isEmpty()) {
+        } else if (articles.isEmpty()) {
             EmptyStateView(
                 title = stringResource(R.string.hardware_empty_title),
                 description = stringResource(R.string.hardware_empty_desc),
                 icon = Icons.Outlined.Memory,
                 actionLabel = stringResource(R.string.action_refresh),
                 onAction = onRefresh
+            )
+        } else if (filtered.isEmpty()) {
+            EmptyStateView(
+                title = stringResource(R.string.filter_empty_title),
+                description = stringResource(R.string.filter_empty_desc, articles.size),
+                icon = Icons.Outlined.Memory,
+                actionLabel = stringResource(R.string.action_show_all),
+                onAction = {
+                    selectedCategory = "all"
+                    query = ""
+                }
             )
         } else {
             LazyColumn(

@@ -63,4 +63,26 @@ class ExampleRobolectricTest {
         assertEquals("steam", item.category)
         assertTrue(item.summary.contains("Major performance patch"))
     }
+
+    @Test
+    fun `google news prefiltered crack watch feed preserves publisher attribution`() {
+        val xml = """
+            <?xml version="1.0" encoding="UTF-8"?>
+            <rss version="2.0">
+              <channel>
+                <item>
+                  <title>New RPG removes Denuvo protection - PC Gamer</title>
+                  <link>https://news.google.com/rss/articles/abc123</link>
+                  <source url="https://www.pcgamer.com">PC Gamer</source>
+                  <pubDate>Tue, 21 Oct 2025 10:00:00 +0000</pubDate>
+                </item>
+              </channel>
+            </rss>
+        """.trimIndent()
+        val src = RssFeedSource("gnews_denuvo", "Google News", "https://news.google.com/rss", FeedSection.CRACK_WATCH, "denuvo", prefiltered = true)
+        val parsed = RssParser.parse(xml, src)
+        assertEquals(1, parsed.size)
+        assertEquals("New RPG removes Denuvo protection", parsed.first().title)
+        assertEquals("PC Gamer", parsed.first().sourceName)
+    }
 }

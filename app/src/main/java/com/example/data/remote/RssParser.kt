@@ -31,6 +31,7 @@ object RssParser {
             var link = ""
             var description = ""
             var pubDate = ""
+            var publisherOverride: String? = null
             var imageUrl: String? = null
 
             var eventType = parser.eventType
@@ -42,14 +43,20 @@ object RssParser {
                             "item" -> {
                                 insideItem = true
                                 isAtomEntry = false
-                                title = ""; link = ""; description = ""; pubDate = ""; imageUrl = null
+                                title = ""; link = ""; description = ""; pubDate = ""
+                                publisherOverride = null; imageUrl = null
                             }
                             "entry" -> {
                                 insideItem = true
                                 isAtomEntry = true
-                                title = ""; link = ""; description = ""; pubDate = ""; imageUrl = null
+                                title = ""; link = ""; description = ""; pubDate = ""
+                                publisherOverride = null; imageUrl = null
                             }
                             "title" -> if (insideItem) title = safeNextText(parser)
+                            "source" -> if (insideItem) {
+                                val srcText = stripHtml(safeNextText(parser)).trim()
+                                if (srcText.isNotBlank()) publisherOverride = srcText
+                            }
                             "link" -> if (insideItem) {
                                 val href = parser.getAttributeValue(null, "href")
                                 val rel = parser.getAttributeValue(null, "rel")
@@ -66,7 +73,7 @@ object RssParser {
                                     if (imageUrl == null) imageUrl = extractFirstImage(raw)
                                     if (description.isBlank() || name == "description" || name == "summary") {
                                         val cleaned = stripHtml(raw)
-                                        if (cleaned.isNotBlank()) description = cleaned.take(420)
+                                        if (cleaned.isNotBlank()) description = cleaned.take(480)
                                     }
                                 }
                             }
@@ -87,42 +94,51 @@ object RssParser {
                     XmlPullParser.END_TAG -> {
                         if (insideItem && ((name == "item" && !isAtomEntry) || (name == "entry" && isAtomEntry))) {
                             insideItem = false
-                            val cleanTitle = stripHtml(title).trim()
+                            var cleanTitle = stripHtml(title).trim()
                             val cleanLink = link.trim()
                             if (cleanTitle.isNotBlank() && cleanLink.startsWith("http")) {
+                                // Google News titles often end with " - Publisher Name"; extract clean title & publisher.
+                                var resolvedSource = publisherOverride?.takeIf { it.isNotBlank() } ?: source.name
+                                if (source.id.startsWith("gnews_") && cleanTitle.contains(" - ")) {
+                                    val lastDash = cleanTitle.lastIndexOf(" - ")
+                                    if (lastDash > 12) {
+                                        val maybePub = cleanTitle.substring(lastDash + 3).trim()
+                                        if (maybePub.length in 2..40) {
+                                            resolvedSource = publisherOverride ?: maybePub
+                                            cleanTitle = cleanTitle.substring(0, lastDash).trim()
+                                        }
+                                    }
+                                }
+
                                 val category = inferCategory(cleanTitle, description, source)
-                                val keep = if (source.section == FeedSection.CRACK_WATCH && source.id != "torrentfreak") {
-                                    val haystack = "$cleanTitle $description".lowercase(Locale.US)
-                                    FeedSources.crackWatchKeywords.any { haystack.contains(it) }
-                                } else if (source.id == "torrentfreak") {
-                                    val haystack = "$cleanTitle $description".lowercase(Locale.US)
-                                    haystack.contains("game") || haystack.contains("denuvo") ||
-                                        haystack.contains("drm") || haystack.contains("steam") ||
-                                        haystack.contains("nintendo") || haystack.contains("sony") ||
-                                        haystack.contains("emulat") || haystack.contains("crack") ||
-                                        haystack.contains("anti-piracy") || haystack.contains("switch")
-                                } else {
-                                    true
+                                val keep = when {
+                                    source.section != FeedSection.CRACK_WATCH -> true
+                                    source.prefiltered -> true
+                                    else -> {
+                                        val haystack = "$cleanTitle $description".lowercase(Locale.US)
+                                        FeedSources.crackWatchKeywords.any { haystack.contains(it) }
+                                    }
                                 }
 
                                 if (keep) {
                                     val id = sha1("${source.section.value}|$cleanLink").take(18)
                                     val ts = parseDate(pubDate)
                                     val label = if (pubDate.isNotBlank()) formatRawDateLabel(pubDate, ts) else ""
+                                    val safeSummary = description.ifBlank { cleanTitle }
                                     articles.add(
                                         ArticleEntity(
                                             id = id,
                                             title = cleanTitle,
-                                            summary = description.ifBlank { cleanTitle },
+                                            summary = safeSummary,
                                             url = cleanLink,
-                                            sourceName = source.name,
+                                            sourceName = resolvedSource,
                                             section = source.section.value,
                                             category = category,
                                             imageUrl = imageUrl,
                                             publishedAt = ts,
                                             publishedLabel = label,
                                             isBookmarked = id in existingBookmarkedIds,
-                                            isTrending = articles.size < 3 && source.section == FeedSection.GAMING
+                                            isTrending = articles.size < 4 && source.section == FeedSection.GAMING
                                         )
                                     )
                                 }
@@ -135,19 +151,26 @@ object RssParser {
         } catch (_: Exception) {
             // Return whatever valid items were parsed before malformed XML ended.
         }
-        return articles.take(25)
+        return articles.take(45)
     }
 
     fun inferCrackStatusFromHeadline(title: String, summary: String): CrackStatus {
         val text = "$title $summary".lowercase(Locale.US)
         return when {
-            text.contains("drm-free") || text.contains("without drm") || text.contains("no drm") || text.contains("removes denuvo") || text.contains("removed denuvo") ->
+            text.contains("drm-free") || text.contains("without drm") || text.contains("no drm") ||
+                text.contains("removes denuvo") || text.contains("removed denuvo") || text.contains("drops denuvo") ||
+                text.contains("ditches denuvo") || text.contains("denuvo-free") || text.contains("on gog") ->
                 CrackStatus.DRM_FREE
-            text.contains("unconfirmed") || text.contains("rumor") || text.contains("rumour") || text.contains("alleged") ->
+            text.contains("unconfirmed") || text.contains("rumor") || text.contains("rumour") ||
+                text.contains("alleged") || text.contains("claims to") || text.contains("reportedly") ->
                 CrackStatus.UNCONFIRMED
-            text.contains("has been cracked") || text.contains("is cracked") || text.contains("denuvo cracked") || text.contains("cracked after") ->
+            text.contains("has been cracked") || text.contains("is cracked") || text.contains("denuvo cracked") ||
+                text.contains("cracked after") || text.contains("cracked by") || text.contains("got cracked") ||
+                text.contains("was cracked") || text.contains("cracks denuvo") ->
                 CrackStatus.CRACKED
-            text.contains("remains uncracked") || text.contains("not cracked") || text.contains("uncracked") || text.contains("includes denuvo") || text.contains("uses denuvo") ->
+            text.contains("remains uncracked") || text.contains("not cracked") || text.contains("uncracked") ||
+                text.contains("includes denuvo") || text.contains("uses denuvo") || text.contains("will have denuvo") ||
+                text.contains("features denuvo") || text.contains("denuvo protection") || text.contains("launches with denuvo") ->
                 CrackStatus.NOT_CRACKED
             else -> CrackStatus.UNKNOWN
         }
@@ -170,9 +193,9 @@ object RssParser {
             }
             FeedSection.CRACK_WATCH -> when {
                 text.contains("denuvo") -> "denuvo"
-                text.contains("preservation") || text.contains("gog") || text.contains("stop killing games") -> "preservation"
-                text.contains("anti-piracy") || text.contains("lawsuit") || text.contains("dmca") -> "anti_piracy"
-                else -> "drm"
+                text.contains("preservation") || text.contains("gog") || text.contains("stop killing games") || text.contains("emulat") -> "preservation"
+                text.contains("anti-piracy") || text.contains("piracy") || text.contains("lawsuit") || text.contains("dmca") || text.contains("takedown") -> "anti_piracy"
+                else -> source.defaultCategory
             }
             FeedSection.GAMING -> when {
                 text.contains("playstation") || text.contains("ps5") || text.contains("ps4") || text.contains("sony") -> "playstation"

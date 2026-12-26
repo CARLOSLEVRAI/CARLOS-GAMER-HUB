@@ -81,16 +81,18 @@ fun ProfileScreen(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(
                         modifier = Modifier
-                            .size(58.dp)
+                            .size(66.dp)
                             .clip(CircleShape)
-                            .background(Color(0xFF010609)),
+                            .background(Color(0xFF010001)),
                         contentAlignment = Alignment.Center
                     ) {
                         Image(
                             painter = painterResource(R.drawable.ic_cg_foreground),
                             contentDescription = stringResource(R.string.brand_wordmark),
                             contentScale = ContentScale.Crop,
-                            modifier = Modifier.size(52.dp)
+                            modifier = Modifier
+                                .size(62.dp)
+                                .clip(CircleShape)
                         )
                     }
                     Spacer(Modifier.width(14.dp))

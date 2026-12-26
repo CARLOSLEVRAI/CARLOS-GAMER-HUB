@@ -127,16 +127,18 @@ fun HomeScreen(
             ) {
                 Box(
                     modifier = Modifier
-                        .size(44.dp)
+                        .size(48.dp)
                         .clip(CircleShape)
-                        .background(Color(0xFF010609)),
+                        .background(Color(0xFF010001)),
                     contentAlignment = Alignment.Center
                 ) {
                     Image(
                         painter = painterResource(R.drawable.ic_cg_foreground),
                         contentDescription = stringResource(R.string.brand_wordmark),
                         contentScale = ContentScale.Crop,
-                        modifier = Modifier.size(40.dp)
+                        modifier = Modifier
+                            .size(46.dp)
+                            .clip(CircleShape)
                     )
                 }
                 Spacer(Modifier.width(12.dp))
@@ -151,7 +153,7 @@ fun HomeScreen(
                     Text(
                         text = stringResource(R.string.home_greeting),
                         style = MaterialTheme.typography.bodySmall,
-                        color = ElectricBlueBright
+                        color = com.example.ui.theme.CrownGoldBright
                     )
                 }
                 IconButton(

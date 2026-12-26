@@ -2,42 +2,47 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Core Obsidian Black & Charcoal Surfaces
-val ObsidianBlack = Color(0xFF05070B)
-val VoidBlack = Color(0xFF020408)
-val CharcoalSurface = Color(0xFF0D1119)
-val CharcoalElevated = Color(0xFF141B27)
-val CharcoalCardHigh = Color(0xFF1B2434)
-val CharcoalStroke = Color(0xFF223047)
-val CharcoalDivider = Color(0xFF1A2433)
+// Core Obsidian Black & Royal Midnight Surfaces (Matched to CARLOS GAMER HUB Crown Logo)
+val ObsidianBlack = Color(0xFF010205)
+val VoidBlack = Color(0xFF000000)
+val CharcoalSurface = Color(0xFF060D1C)
+val CharcoalElevated = Color(0xFF0C172C)
+val CharcoalCardHigh = Color(0xFF12223F)
+val CharcoalStroke = Color(0xFF1C355E)
+val CharcoalDivider = Color(0xFF132544)
 
-// Electric Blue Accents
-val ElectricBlue = Color(0xFF00A8FF)
-val ElectricBlueBright = Color(0xFF38C4FF)
-val ElectricBlueDeep = Color(0xFF0077CC)
-val ElectricBlueGlow = Color(0x3300A8FF)
-val ElectricBlueSubtle = Color(0x1A00A8FF)
-val CyanAccent = Color(0xFF00E5FF)
+// Royal Electric Blue & Lightning Cyan (Primary Energy Ring)
+val ElectricBlue = Color(0xFF0088FF)
+val ElectricBlueBright = Color(0xFF00C8FF)
+val ElectricBlueDeep = Color(0xFF0052CC)
+val ElectricBlueGlow = Color(0x380088FF)
+val ElectricBlueSubtle = Color(0x1E0088FF)
+val CyanAccent = Color(0xFF38DCFF)
 
-// Text Hierarchy
-val TextPrimary = Color(0xFFF3F7FC)
-val TextSecondary = Color(0xFF9AA8BC)
-val TextTertiary = Color(0xFF64748B)
-val TextOnElectric = Color(0xFF020B14)
+// Regal Crown Gold (Matched to the Golden Crown atop the Silver C)
+val CrownGold = Color(0xFFF5B82E)
+val CrownGoldBright = Color(0xFFFFD666)
+val CrownGoldSubtle = Color(0x24F5B82E)
+
+// Metallic Silver-White Text Hierarchy (Matched to CARLOS Wordmark)
+val TextPrimary = Color(0xFFF2F7FF)
+val TextSecondary = Color(0xFF9CB4D1)
+val TextTertiary = Color(0xFF637B9B)
+val TextOnElectric = Color(0xFF010814)
 
 // Semantic Status Colors
 val StatusSuccess = Color(0xFF22C55E)      // DRM-free / Compatible / Good FPS
 val StatusSuccessContainer = Color(0x2222C55E)
-val StatusWarning = Color(0xFFF59E0B)      // Unconfirmed / Moderate bottleneck / Limited offer
-val StatusWarningContainer = Color(0x22F59E0B)
+val StatusWarning = Color(0xFFF5B82E)      // Crown Gold — Unconfirmed / Tight / Limited offer
+val StatusWarningContainer = Color(0x24F5B82E)
 val StatusDanger = Color(0xFFEF4444)       // Cracked / Incompatible / Severe bottleneck
 val StatusDangerContainer = Color(0x22EF4444)
-val StatusInfo = Color(0xFF38BDF8)         // Not cracked / Info
-val StatusInfoContainer = Color(0x2238BDF8)
-val StatusNeutral = Color(0xFF94A3B8)      // Unknown
-val StatusNeutralContainer = Color(0x2294A3B8)
+val StatusInfo = Color(0xFF38DCFF)         // Lightning Cyan — Not cracked / Info
+val StatusInfoContainer = Color(0x2238DCFF)
+val StatusNeutral = Color(0xFF9CB4D1)      // Metallic Silver — Unknown
+val StatusNeutralContainer = Color(0x229CB4D1)
 
-// Alternate Deep Slate (non-OLED dark option in Settings)
-val SlateBackground = Color(0xFF0B1018)
-val SlateSurface = Color(0xFF121926)
-val SlateElevated = Color(0xFF192334)
+// Alternate Deep Cobalt Slate (non-OLED dark option in Settings)
+val SlateBackground = Color(0xFF060E1F)
+val SlateSurface = Color(0xFF0D1930)
+val SlateElevated = Color(0xFF142544)
