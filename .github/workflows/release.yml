@@ -1,0 +1,136 @@
+name: Build & Release APK
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK 37 platform and build-tools
+        run: |
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "platforms;android-37.0" "build-tools;37.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Prepare signing keystore
+        id: keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          KEYSTORE_FILE="${RUNNER_TEMP}/release-keystore.jks"
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$STORE_PASSWORD" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_FILE"
+            echo "keystore_path=$KEYSTORE_FILE" >> "$GITHUB_OUTPUT"
+            echo "store_password=$STORE_PASSWORD" >> "$GITHUB_OUTPUT"
+            echo "key_password=$KEY_PASSWORD" >> "$GITHUB_OUTPUT"
+            echo "used_secret=true" >> "$GITHUB_OUTPUT"
+          else
+            PASS="$(openssl rand -hex 16)"
+            echo "::add-mask::$PASS"
+            keytool -genkeypair -noprompt \
+              -keystore "$KEYSTORE_FILE" \
+              -storepass "$PASS" \
+              -alias upload \
+              -keypass "$PASS" \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Carlos Gamer Hub,O=CARLOSLEVRAI,C=DZ"
+            echo "keystore_path=$KEYSTORE_FILE" >> "$GITHUB_OUTPUT"
+            echo "store_password=$PASS" >> "$GITHUB_OUTPUT"
+            echo "key_password=$PASS" >> "$GITHUB_OUTPUT"
+            echo "used_secret=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build release APK
+        env:
+          KEYSTORE_PATH: ${{ steps.keystore.outputs.keystore_path }}
+          STORE_PASSWORD: ${{ steps.keystore.outputs.store_password }}
+          KEY_PASSWORD: ${{ steps.keystore.outputs.key_password }}
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Package and verify APK
+        id: apk
+        run: |
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          APK_NAME="Carlos-Gamer-Hub-${TAG}.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$APK_NAME"
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --verbose "$APK_NAME"
+          SHA256="$(sha256sum "$APK_NAME" | awk '{print $1}')"
+          SIZE="$(ls -lh "$APK_NAME" | awk '{print $5}')"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "apk_name=$APK_NAME" >> "$GITHUB_OUTPUT"
+          echo "sha256=$SHA256" >> "$GITHUB_OUTPUT"
+          echo "size=$SIZE" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ steps.apk.outputs.tag }}"
+          APK_NAME="${{ steps.apk.outputs.apk_name }}"
+          SHA256="${{ steps.apk.outputs.sha256 }}"
+          SIZE="${{ steps.apk.outputs.size }}"
+          if [ "${{ steps.keystore.outputs.used_secret }}" = "true" ]; then
+            SIGN_NOTE="Signed with the repository upload keystore."
+          else
+            SIGN_NOTE="Signed with a generated upload keystore (configure \`KEYSTORE_BASE64\`, \`STORE_PASSWORD\`, and \`KEY_PASSWORD\` repository secrets to reuse the same key across releases)."
+          fi
+
+          cat > "${RUNNER_TEMP}/release-notes.md" <<EOF
+          Release **${TAG}** of **Carlos Gamer Hub** (\`com.carlos.gamerhub\`) — *PLAY SMARTER. TUNE BETTER.*
+
+          ### Highlights
+          - Bilingual interface: **English (LTR)** & **Arabic (RTL)** with **Pure OLED Black** and **Electric Blue** theming
+          - **Gaming News** & **Hardware News** via live public RSS feeds with publisher attribution
+          - **Crack Watch** public DRM, Denuvo, anti-piracy & preservation journalism *(news only — no pirated downloads or bypass instructions)*
+          - **Free Games & Deals** powered by GamerPower, CheapShark & FreeToGame APIs
+          - **Game Library** with PC minimum requirements and favorites
+          - **FPS Lab** analytical performance estimator & config comparison *(estimates only)*
+          - **PC Builder** with socket, RAM, form-factor, cooler TDP & PSU headroom validation
+          - **Benchmark Hub** & **My Setup** for logging real FPS runs, PC profiles, and upgrades
+          - Offline-first Room caching, global search, bookmarks, and notification controls
+
+          ### APK Details
+          - **File:** \`${APK_NAME}\` (${SIZE})
+          - **Package:** \`com.carlos.gamerhub\`
+          - **Requirements:** Android 7.0+ (\`minSdk 24\`, \`targetSdk 37\`)
+          - **SHA-256:** \`${SHA256}\`
+          - **Signing:** ${SIGN_NOTE}
+
+          ### Install
+          Download \`${APK_NAME}\`, open it on your Android device (Android 7.0+), allow *Install unknown apps* if prompted, and install.
+          EOF
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK_NAME" --clobber
+            gh release edit "$TAG" --title "Carlos Gamer Hub ${TAG}" --notes-file "${RUNNER_TEMP}/release-notes.md" --draft=false
+          else
+            gh release create "$TAG" "$APK_NAME" --title "Carlos Gamer Hub ${TAG}" --notes-file "${RUNNER_TEMP}/release-notes.md"
+          fi
