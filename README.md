@@ -9,19 +9,19 @@ A native bilingual (English & Arabic / RTL) Android gaming hub combining live pu
 ## Key Features
 
 - **Home Dashboard** — Unified overview of featured gaming news, hardware updates, Crack Watch reports, free games & deals, trending free-to-play titles, quick tool shortcuts, recently viewed items, and saved favorites.
-- **Gaming News** — Live public RSS feeds from **IGN**, **PC Gamer**, **Eurogamer**, **PlayStation Blog**, **Xbox Wire**, **Nintendo Life**, and **Kotaku**, with category filtering, bookmarking, and full original publisher attribution.
-- **Hardware News** — GPU, CPU, motherboard, RAM/SSD, laptop, monitor, and driver updates pulled from **Tom's Hardware**, **TechPowerUp**, **VideoCardz**, and **Guru3D**.
-- **Crack Watch (DRM Reporting)** — Public journalism filtered for DRM, Denuvo, anti-piracy, and game preservation reporting from **TorrentFreak**, **PC Gamer**, and **Eurogamer**.
+- **Gaming News** — Live public RSS feeds from **IGN**, **PC Gamer**, **DSOGaming**, **Eurogamer**, **PlayStation Blog**, **Xbox Wire**, **Nintendo Life**, **Kotaku**, and **Google News**, with category filtering, bookmarking, and full original publisher attribution.
+- **Hardware News** — GPU, CPU, motherboard, RAM/SSD, laptop, monitor, and driver updates pulled from **Tom's Hardware**, **TechPowerUp**, **VideoCardz**, **Wccftech**, and **Guru3D**.
+- **Crack Watch (DRM Reporting)** — Public journalism covering DRM, Denuvo, anti-piracy, and game preservation from **Google News**, **TorrentFreak**, **DSOGaming**, **PC Gamer**, and **Eurogamer**, with live category counts and clear empty-filter states.
   > *Policy notice: News & public reporting only. Carlos Gamer Hub never hosts pirated downloads, torrents, or DRM bypass instructions.*
 - **Free Games & Deals** — Verified giveaways, Steam/PC discounts, and permanent free-to-play titles powered by the **GamerPower**, **CheapShark**, and **FreeToGame** public APIs.
 - **Game Library** — Discover PC free-to-play games with genres, publisher/developer metadata, minimum system requirements, favorites, and general optimization tips.
-- **FPS Lab** — Analytical PC performance estimator with CPU/GPU/RAM/resolution/preset/upscaling selectors, bottleneck & VRAM considerations, side-by-side config comparison, and one-tap loading from your saved setup.
+- **FPS Lab** — Analytical PC performance estimator with **60+ CPUs** and **75+ GPUs** inside a searchable brand-filtered picker, RAM/resolution/preset/upscaling selectors, bottleneck & VRAM considerations, side-by-side config comparison, and one-tap loading from your saved setup.
   > *Note: FPS values are analytical estimates based on published hardware tier specs, not measured real-world benchmarks.*
-- **PC Builder** — Component selector for CPU, GPU, Motherboard, RAM, Storage, PSU, Case, and Cooling with socket, RAM generation, form-factor, cooler TDP, and wattage headroom checks, plus saved builds.
+- **PC Builder** — Expanded component catalog (CPU, GPU, Motherboard, RAM, Storage, PSU, Case, Cooling) with socket, RAM generation, form-factor, cooler TDP, and wattage headroom checks, plus saved builds.
 - **Benchmark Hub** — Log your own real recorded FPS runs (min/avg/max, hardware, notes) and compare results visually over time.
 - **My Setup** — Save personal PC hardware profiles, set an active rig, track component upgrade history, and send specs directly to **FPS Lab**.
 - **Global Search & Favorites** — Search across all cached news, hardware, Crack Watch, games, and deals; keep bookmarks, favorite games, saved builds, and recently viewed items offline.
-- **Notifications & Settings** — Per-category alert toggles (Android 13+ notification permission aware), live **English (LTR) / العربية (RTL)** language switching, **Pure OLED Black** (`#05070B`) vs. deep slate theme toggle, and cache clearing that preserves saved user data.
+- **Notifications & Settings** — Per-category alert toggles (Android 13+ notification permission aware), live **English (LTR) / العربية (RTL)** language switching, **Pure OLED Black** (`#010205`) & **Crown Gold / Royal Electric Blue** theme toggle, and cache clearing that preserves saved user data.
 - **Adaptive Layout & Offline-First** — Uses a bottom navigation bar on phones and a navigation rail on tablets/wide screens (`>= 600dp`), backed by Room caching and an automatic offline indicator banner.
 
 ---

@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag (e.g. v1.0.0)"
+        description: "Release tag (e.g. v1.1.0)"
         required: true
-        default: "v1.0.0"
+        default: "v1.1.0"
 
 permissions:
   contents: write
@@ -105,13 +105,15 @@ jobs:
           Release **${TAG}** of **Carlos Gamer Hub** (\`com.carlos.gamerhub\`) — *PLAY SMARTER. TUNE BETTER.*
 
           ### Highlights
-          - Bilingual interface: **English (LTR)** & **Arabic (RTL)** with **Pure OLED Black** and **Electric Blue** theming
-          - **Gaming News** & **Hardware News** via live public RSS feeds with publisher attribution
-          - **Crack Watch** public DRM, Denuvo, anti-piracy & preservation journalism *(news only — no pirated downloads or bypass instructions)*
+          - New **Carlos Gamer Hub** royal crown logo & launcher icon across adaptive & legacy densities
+          - Rethemed **Pure Obsidian Black**, **Royal Electric Blue**, **Lightning Cyan**, **Metallic Silver** & **Crown Gold** UI
+          - Bilingual interface: **English (LTR)** & **Arabic (RTL)**
+          - **Gaming News** & **Hardware News** via live public RSS feeds (including DSOGaming, Wccftech & Google News) with publisher attribution
+          - **Crack Watch** public DRM, Denuvo, anti-piracy & preservation journalism *(news only — no pirated downloads or bypass instructions)* with live chip counts & improved filtering
           - **Free Games & Deals** powered by GamerPower, CheapShark & FreeToGame APIs
           - **Game Library** with PC minimum requirements and favorites
-          - **FPS Lab** analytical performance estimator & config comparison *(estimates only)*
-          - **PC Builder** with socket, RAM, form-factor, cooler TDP & PSU headroom validation
+          - **FPS Lab** analytical performance estimator & config comparison *(estimates only)* with **60+ CPUs** and **75+ GPUs** in a searchable brand-filtered picker
+          - **PC Builder** with expanded motherboard, RAM, SSD, PSU, case & cooler catalog plus compatibility & PSU headroom validation
           - **Benchmark Hub** & **My Setup** for logging real FPS runs, PC profiles, and upgrades
           - Offline-first Room caching, global search, bookmarks, and notification controls
 
