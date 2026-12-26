@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag (e.g. v1.1.0)"
+        description: "Release tag (e.g. v1.3.0)"
         required: true
-        default: "v1.1.0"
+        default: "v1.3.0"
 
 permissions:
   contents: write
@@ -66,9 +66,10 @@ jobs:
             echo "used_secret=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Remove stale legacy icon resources
+      - name: Remove stale legacy assets
         run: |
           rm -f app/src/main/res/drawable/ic_cg_foreground.jpg
+          rm -f app/src/main/res/drawable/img_*.jpg
           rm -f app/src/main/res/mipmap-*/ic_launcher.webp
           rm -f app/src/main/res/mipmap-*/ic_launcher_round.webp
 
@@ -111,17 +112,13 @@ jobs:
           Release **${TAG}** of **Carlos Gamer Hub** (\`com.carlos.gamerhub\`) — *PLAY SMARTER. TUNE BETTER.*
 
           ### Highlights
-          - New **Carlos Gamer Hub** royal crown logo & launcher icon across adaptive & legacy densities
-          - Rethemed **Pure Obsidian Black**, **Royal Electric Blue**, **Lightning Cyan**, **Metallic Silver** & **Crown Gold** UI
-          - Bilingual interface: **English (LTR)** & **Arabic (RTL)**
-          - **Gaming News** & **Hardware News** via live public RSS feeds (including DSOGaming, Wccftech & Google News) with publisher attribution
-          - **Crack Watch** public DRM, Denuvo, anti-piracy & preservation journalism *(news only — no pirated downloads or bypass instructions)* with live chip counts & improved filtering
-          - **Free Games & Deals** powered by GamerPower, CheapShark & FreeToGame APIs
-          - **Game Library** with PC minimum requirements and favorites
-          - **FPS Lab** analytical performance estimator & config comparison *(estimates only)* with **60+ CPUs** and **75+ GPUs** in a searchable brand-filtered picker
-          - **PC Builder** with expanded motherboard, RAM, SSD, PSU, case & cooler catalog plus compatibility & PSU headroom validation
-          - **Benchmark Hub** & **My Setup** for logging real FPS runs, PC profiles, and upgrades
-          - Offline-first Room caching, global search, bookmarks, and notification controls
+          - **Official CARLOS 4 QUALITY Vice City Redesign**: Exact official logo across adaptive/legacy launcher icons, splash screen, and header branding
+          - **Full Vice City Palette**: Midnight Black (`#08050D`), Deep Black (`#100817`), Dark Purple (`#1B0D2B`), Neon Magenta (`#FF00C8`), Electric Purple (`#8500FF`), Deep Violet (`#4B168F`), Sunset Pink (`#FF4F9A`), and Sunset Orange (`#FF914D`)
+          - **9 Custom Vice City Artwork Banners** across Hero Banner and all 8 editorial category cards, plus a new **floating bottom navigation bar** with neon magenta/purple glow
+          - **News Engine** (Room v2 cache, streamed XML parsing, RSS 2.0 / RSS 1.0 / Atom support, URL deduplication, bounded concurrency & retry)
+          - **35 configured sources**: 14 live Gaming feeds, 11 live Hardware feeds (incl. official **NVIDIA**, **AMD** & **Intel** releases), 7 active **Crack Watch** public DRM/preservation feeds *(news only — no pirated downloads or bypass instructions)*, plus 3 blocked sources kept disabled by default with honest diagnostics (`xboxwire_direct` HTTP 403, `videocardz` HTTP 403, `guru3d` HTTP 404)
+          - **News Source Manager**, **Global Search** with history, **Free Games & Deals** (GamerPower, CheapShark & FreeToGame), **Game Library**, **FPS Lab** (63 CPUs & 79 GPUs), **PC Builder**, **Benchmark Hub**, and **My Setup**
+          - Bilingual interface: **English (LTR)** & **Arabic (RTL)** with pull-to-refresh and pagination
 
           ### APK Details
           - **File:** \`${APK_NAME}\` (${SIZE})

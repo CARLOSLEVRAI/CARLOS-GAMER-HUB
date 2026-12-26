@@ -12,9 +12,11 @@ import com.example.data.repository.NetworkMonitor
 import com.example.util.NotificationHelper
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
+import okhttp3.Cache
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
+import java.io.File
 import java.util.concurrent.TimeUnit
 
 class AppContainer(app: Application) {
@@ -22,11 +24,16 @@ class AppContainer(app: Application) {
     val prefsRepo: PreferencesRepository = PreferencesRepository(app)
     val networkMonitor: NetworkMonitor = NetworkMonitor(app)
 
+    private val httpCache = Cache(File(app.cacheDir, "http_cache"), 25L * 1024L * 1024L)
+
     private val okHttpClient: OkHttpClient = OkHttpClient.Builder()
+        .cache(httpCache)
         .connectTimeout(12, TimeUnit.SECONDS)
-        .readTimeout(15, TimeUnit.SECONDS)
+        .readTimeout(20, TimeUnit.SECONDS)
         .writeTimeout(12, TimeUnit.SECONDS)
         .followRedirects(true)
+        .followSslRedirects(true)
+        .retryOnConnectionFailure(true)
         .build()
 
     private val moshi: Moshi = Moshi.Builder()
@@ -52,6 +59,8 @@ class AppContainer(app: Application) {
         dealDao = database.dealDao(),
         gameDao = database.gameDao(),
         recentlyViewedDao = database.recentlyViewedDao(),
+        newsSourceDao = database.newsSourceDao(),
+        searchHistoryDao = database.searchHistoryDao(),
         prefsRepo = prefsRepo
     )
 

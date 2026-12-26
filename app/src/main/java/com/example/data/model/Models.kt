@@ -124,6 +124,7 @@ data class UserPreferences(
     val notifyCrackWatch: Boolean = false,
     val lastNewsSync: Long = 0L,
     val lastHardwareSync: Long = 0L,
+    val lastCrackSync: Long = 0L,
     val lastDealsSync: Long = 0L,
     val lastGamesSync: Long = 0L
 )

@@ -14,9 +14,11 @@ import androidx.room.RoomDatabase
         BenchmarkEntity::class,
         UserSetupEntity::class,
         UpgradeHistoryEntity::class,
-        RecentlyViewedEntity::class
+        RecentlyViewedEntity::class,
+        NewsSourceEntity::class,
+        SearchHistoryEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class CarlosDatabase : RoomDatabase() {
@@ -27,6 +29,8 @@ abstract class CarlosDatabase : RoomDatabase() {
     abstract fun benchmarkDao(): BenchmarkDao
     abstract fun setupDao(): SetupDao
     abstract fun recentlyViewedDao(): RecentlyViewedDao
+    abstract fun newsSourceDao(): NewsSourceDao
+    abstract fun searchHistoryDao(): SearchHistoryDao
 
     companion object {
         @Volatile

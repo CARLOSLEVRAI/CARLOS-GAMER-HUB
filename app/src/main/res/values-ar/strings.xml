@@ -2,7 +2,7 @@
     <string name="app_name">Carlos Gamer Hub</string>
     <string name="brand_wordmark">CARLOS GAMER HUB</string>
     <string name="brand_tagline">العب بذكاء. اضبط أداءك بدقة.</string>
-    <string name="app_version_value">1.1.0</string>
+    <string name="app_version_value">1.3.0</string>
 
     <!-- Bottom Navigation -->
     <string name="nav_home">الرئيسية</string>
@@ -50,6 +50,7 @@
     <string name="filter_empty_title">لا توجد مقالات تطابق هذا الفلتر</string>
     <string name="filter_empty_desc">يوجد %1$d مقال مخزن. غيّر الفلتر أو اعرض الكل لمشاهدة جميع التقارير.</string>
     <string name="action_show_all">عرض الكل</string>
+    <string name="action_load_more">تحميل %1$d إضافية</string>
     <string name="picker_search_hint">ابحث بالموديل أو المقبس أو VRAM…</string>
 
     <!-- Home Dashboard -->
@@ -66,6 +67,15 @@
     <string name="home_recently_viewed">شوهدت مؤخراً</string>
     <string name="home_saved_favorites">المفضلة والمحفوظات</string>
     <string name="home_hub_shortcuts">استكشف الأقسام</string>
+    <string name="home_live_engine">%1$d مصدر مباشر</string>
+    <string name="home_hero_subtitle">صحافة ألعاب مباشرة، إطلاقات عتاد موثقة، عروض وأدوات أداء احترافية.</string>
+    <string name="home_cta_explore_news">تصفح الأخبار</string>
+    <string name="home_cat_crack_desc">أخبار DRM ودينوفو وحفظ الألعاب</string>
+    <string name="home_cat_hw_desc">البطاقات، المعالجات، الرام والتعريفات</string>
+    <string name="home_cat_deals_desc">هدايا إيبك، تخفيضات ستيم وF2P</string>
+    <string name="home_cat_news_desc">خلاصات صحافة الألعاب العالمية</string>
+    <string name="home_cat_library_desc">مكتبة FreeToGame لألعاب الحاسوب</string>
+    <string name="home_cat_bench_desc">سجل FPS اليدوي ومخططات الترقية</string>
 
     <!-- Categories -->
     <string name="cat_all">الكل</string>
@@ -83,12 +93,15 @@
     <string name="cat_gpu">بطاقات الشاشة</string>
     <string name="cat_cpu">المعالجات</string>
     <string name="cat_motherboard">اللوحات الأم</string>
-    <string name="cat_storage">الرام والتخزين</string>
+    <string name="cat_ram">الذاكرة RAM</string>
+    <string name="cat_storage">التخزين وSSD</string>
     <string name="cat_laptops">اللابتوب</string>
     <string name="cat_monitors">الشاشات</string>
     <string name="cat_drivers">التعريفات</string>
+    <string name="cat_peripherals">الملحقات</string>
     <string name="cat_drm">حماية DRM</string>
     <string name="cat_denuvo">دينوفو</string>
+    <string name="cat_scene">تقارير المشهد</string>
     <string name="cat_preservation">حفظ الألعاب</string>
     <string name="cat_anti_piracy">مكافحة القرصنة</string>
 
@@ -97,9 +110,10 @@
     <string name="news_subtitle">صحافة ألعاب مباشرة عبر RSS مع نسب كل خبر لمصدره الأصلي</string>
     <string name="news_search_hint">تصفية العناوين أو المصادر…</string>
     <string name="news_empty_title">لا توجد أخبار مخزنة بعد</string>
-    <string name="news_empty_desc">اضغط على تحديث لجلب أحدث العناوين من IGN وPC Gamer وEurogamer وPlayStation Blog وXbox Wire وNintendo Life.</string>
+    <string name="news_empty_desc">اضغط على تحديث لجلب أحدث العناوين من IGN وPC Gamer وEurogamer وGameSpot وPolygon وKotaku وRPS وVGC وPlayStation Blog وXbox News وNintendo Life.</string>
     <string name="article_summary_label">الملخص</string>
     <string name="article_attribution_note">تم جلب العنوان والملخص من خلاصة RSS الخاصة بالناشر الأصلي. اضغط أدناه لقراءة القصة الكاملة من المصدر.</string>
+    <string name="article_related">مقالات ذات صلة</string>
 
     <!-- Crack Watch -->
     <string name="crack_title">CRACK WATCH</string>
@@ -115,16 +129,25 @@
     <string name="crack_empty_title">لا توجد تقارير DRM مخزنة</string>
     <string name="crack_empty_desc">اضغط على تحديث لفحص مصادر الصحافة العامة عن أخبار DRM ودينوفو ومكافحة القرصنة وحفظ الألعاب.</string>
 
+    <string name="crack_banner_sub">صحافة عامة تتبع أخبار DRM ودينوفو ومكافحة القرصنة وحفظ الألعاب.</string>
+    <string name="crack_news_only_badge">صحافة عامة فقط</string>
+
     <!-- Hardware News -->
     <string name="hardware_title">أخبار العتاد</string>
     <string name="hardware_subtitle">بطاقات الشاشة، المعالجات، التعريفات، الشاشات واللوحات الأم</string>
+    <string name="hardware_banner_sub">بيانات رسمية من NVIDIA وAMD وIntel إضافة إلى صحافة العتاد المباشرة.</string>
+    <string name="hardware_badge_official">رسمي + صحافة</string>
     <string name="hardware_empty_title">لا توجد مقالات عتاد مخزنة</string>
-    <string name="hardware_empty_desc">اضغط على تحديث لجلب الأخبار من Tom\'s Hardware وTechPowerUp وVideoCardz وGuru3D.</string>
+    <string name="hardware_empty_desc">اضغط على تحديث لجلب الأخبار من NVIDIA وAMD وIntel وTom\'s Hardware وTechPowerUp وWccftech وTechSpot وArs Technica وPhoronix.</string>
 
     <!-- Free Games & Deals -->
     <string name="deals_title">ألعاب مجانية وعروض</string>
     <string name="deals_subtitle">هدايا موثقة، تخفيضات ستيم، وألعاب مجانية دائماً</string>
+    <string name="deals_banner_sub">هدايا موثقة لفترة محدودة، تخفيضات ستيم، وألعاب مجانية دائماً.</string>
+    <string name="deals_verified_badge">مصادر موثقة</string>
     <string name="deals_tab_all">الكل</string>
+    <string name="deals_tab_epic">هدايا إيبك</string>
+    <string name="deals_tab_steam">تخفيضات ستيم</string>
     <string name="deals_tab_giveaways">هدايا مؤقتة</string>
     <string name="deals_tab_discounts">تخفيضات</string>
     <string name="deals_tab_f2p">مجانية دائماً</string>
@@ -267,12 +290,35 @@
     <string name="search_hint">ابحث في الأخبار، العتاد، Crack Watch، الألعاب، العروض…</string>
     <string name="search_empty_prompt">اكتب كلمة مفتاحية للبحث في جميع أقسام التطبيق المخزنة.</string>
     <string name="search_no_results">لم يتم العثور على نتائج لـ \"%1$s\".</string>
+    <string name="search_history_title">عمليات البحث الأخيرة</string>
+    <string name="search_clear_history">مسح السجل</string>
+    <string name="search_sort_latest">الأحدث</string>
+    <string name="search_sort_relevance">الأكثر صلة</string>
     <string name="favorites_title">المحفوظات والمفضلة</string>
     <string name="favorites_articles">المقالات المحفوظة</string>
     <string name="favorites_games">الألعاب المفضلة</string>
     <string name="favorites_builds">التجميعات المحفوظة</string>
     <string name="favorites_recent">شوهدت مؤخراً</string>
     <string name="favorites_empty">لا توجد عناصر محفوظة بعد. احفظ المقالات أو الألعاب أو التجميعات للوصول إليها دون إنترنت.</string>
+
+    <!-- News Source Manager -->
+    <string name="sources_title">مصادر الأخبار</string>
+    <string name="sources_subtitle">حالة خلاصات RSS وAtom وزمن الاستجابة والتحكم</string>
+    <string name="sources_ok_count">%1$d مباشر</string>
+    <string name="sources_err_count">%1$d فشل</string>
+    <string name="sources_off_count">%1$d معطل</string>
+    <string name="sources_refresh_btn">تحديث الكل</string>
+    <string name="sources_retry_failed">إعادة الفاشلة</string>
+    <string name="sources_honesty_note">تُبقى المصادر التي تُرجع خطأ HTTP 403/404 معطلة مع سبب التشخيص بدلاً من اختلاق مقالات. يمكنك تفعيل أو اختبار أي مصدر أدناه.</string>
+    <string name="sources_filter_failed">الفاشلة</string>
+    <string name="sources_filter_disabled">المعطلة</string>
+    <string name="sources_status_disabled">معطل</string>
+    <string name="sources_status_ok">مباشر</string>
+    <string name="sources_status_error">خطأ</string>
+    <string name="sources_status_pending">قيد الانتظار</string>
+    <string name="sources_meta_line">%1$d مقال • الاستجابة %2$s</string>
+    <string name="sources_never_synced">لم تتم المزامنة</string>
+    <string name="sources_test_btn">اختبار</string>
 
     <!-- Profile Hub -->
     <string name="profile_title">مركز التحكم</string>
@@ -309,8 +355,8 @@
     <string name="settings_lang_en">English (LTR)</string>
     <string name="settings_lang_ar">العربية (RTL)</string>
     <string name="settings_theme">سمة العرض</string>
-    <string name="settings_oled_black">أسود OLED نقي</string>
-    <string name="settings_oled_desc">خلفية سوداء عميقة #05070B لأعلى تباين</string>
+    <string name="settings_oled_black">أسود منتصف الليل (#08050D)</string>
+    <string name="settings_oled_desc">خلفية Vice City داكنة #08050D لأعلى تباين نيون</string>
     <string name="settings_data">إدارة البيانات</string>
     <string name="settings_clear_cache">مسح البيانات المؤقتة</string>
     <string name="settings_clear_cache_desc">يمسح الخلاصات المخزنة مع الحفاظ على المحفوظات والمفضلة والتجميعات والاختبارات</string>
@@ -322,6 +368,6 @@
     <string name="settings_privacy">سياسة الخصوصية</string>
     <string name="settings_privacy_desc">تُحفظ جميع بياناتك الشخصية (الأجهزة، التجميعات، الاختبارات، المحفوظات والتفضيلات) محلياً على جهازك فقط عبر Room وDataStore دون حسابات أو تتبع أو رفع بيانات. تُفتح الروابط الخارجية في متصفحك مباشرةً.</string>
     <string name="settings_oss">تراخيص المصادر المفتوحة</string>
-    <string name="settings_oss_desc">مبني باستخدام Kotlin وJetpack Compose وMaterial 3 وNavigation Compose وRoom وDataStore وRetrofit وOkHttp وMoshi وCoil.\n\nالمصادر العامة: IGN، PC Gamer، Eurogamer، PlayStation Blog، Xbox Wire، Nintendo Life، Kotaku، Tom\'s Hardware، TechPowerUp، VideoCardz، Guru3D، TorrentFreak، GamerPower API، CheapShark API، وFreeToGame API.</string>
+    <string name="settings_oss_desc">مبني باستخدام Kotlin وJetpack Compose وMaterial 3 وNavigation Compose وRoom وDataStore وRetrofit وOkHttp وMoshi وCoil.\n\nالمصادر العامة الموثقة: IGN، PC Gamer، Eurogamer، GameSpot، Polygon، Kotaku، Rock Paper Shotgun، VGC، Game Developer، The Verge Gaming، PlayStation Blog، Nintendo Life، DSOGaming، Google News RSS، NVIDIA Newsroom &amp; Blog، AMD Press Releases، Intel Newsroom، Tom\'s Hardware، TechPowerUp، Wccftech، TechSpot، Ars Technica، Phoronix، TorrentFreak، GamerPower API، CheapShark API، وFreeToGame API.\n\nمعطلة افتراضياً بسبب قيود المصدر: Xbox Wire المباشر (HTTP 403)، VideoCardz (HTTP 403)، Guru3D (HTTP 404).</string>
     <string name="settings_version">إصدار التطبيق</string>
 </resources>

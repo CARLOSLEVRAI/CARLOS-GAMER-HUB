@@ -1,9 +1,7 @@
 package com.example.ui.screens
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -15,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.Bookmark
@@ -23,6 +20,7 @@ import androidx.compose.material.icons.outlined.Computer
 import androidx.compose.material.icons.outlined.LocalOffer
 import androidx.compose.material.icons.outlined.Memory
 import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.RssFeed
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.SportsEsports
@@ -33,18 +31,18 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.ui.components.CarlosBrandLogo
 import com.example.ui.components.CarlosCard
+import com.example.ui.components.MetallicAccentDivider
 import com.example.ui.components.SectionHeader
 import com.example.ui.components.StatusPill
+import com.example.ui.theme.CrownGoldBright
+import com.example.ui.theme.CrownGoldSubtle
 import com.example.ui.theme.ElectricBlue
 import com.example.ui.theme.ElectricBlueBright
 import com.example.ui.theme.ElectricBlueSubtle
@@ -54,6 +52,7 @@ fun ProfileScreen(
     savedCount: Int,
     buildsCount: Int,
     benchmarksCount: Int,
+    activeSourceCount: Int,
     languageCode: String,
     onOpenMySetup: () -> Unit,
     onOpenBenchmarks: () -> Unit,
@@ -62,6 +61,7 @@ fun ProfileScreen(
     onOpenHardware: () -> Unit,
     onOpenDeals: () -> Unit,
     onOpenLibrary: () -> Unit,
+    onOpenSourceManager: () -> Unit,
     onOpenNotifications: () -> Unit,
     onOpenSettings: () -> Unit
 ) {
@@ -72,29 +72,14 @@ fun ProfileScreen(
         contentPadding = PaddingValues(top = 14.dp, bottom = 28.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // Header card
+        // Brand Header Card
         item {
             CarlosCard(
                 modifier = Modifier.padding(horizontal = 16.dp),
-                borderColor = ElectricBlue.copy(alpha = 0.45f)
+                borderColor = ElectricBlue.copy(alpha = 0.5f)
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(
-                        modifier = Modifier
-                            .size(66.dp)
-                            .clip(CircleShape)
-                            .background(Color(0xFF010001)),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Image(
-                            painter = painterResource(R.drawable.ic_cg_foreground),
-                            contentDescription = stringResource(R.string.brand_wordmark),
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier
-                                .size(62.dp)
-                                .clip(CircleShape)
-                        )
-                    }
+                    CarlosBrandLogo(size = 66.dp, ringWidth = 2.dp)
                     Spacer(Modifier.width(14.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(stringResource(R.string.profile_title), style = MaterialTheme.typography.headlineMedium)
@@ -104,14 +89,23 @@ fun ProfileScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Spacer(Modifier.height(6.dp))
-                        StatusPill(
-                            text = if (languageCode == "ar") "العربية (RTL)" else "English (LTR)",
-                            textColor = ElectricBlueBright,
-                            backgroundColor = ElectricBlueSubtle
-                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            StatusPill(
+                                text = if (languageCode == "ar") "العربية (RTL)" else "English (LTR)",
+                                textColor = ElectricBlueBright,
+                                backgroundColor = ElectricBlueSubtle
+                            )
+                            StatusPill(
+                                text = stringResource(R.string.home_live_engine, activeSourceCount),
+                                textColor = CrownGoldBright,
+                                backgroundColor = CrownGoldSubtle
+                            )
+                        }
                     }
                 }
                 Spacer(Modifier.height(14.dp))
+                MetallicAccentDivider()
+                Spacer(Modifier.height(12.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
@@ -145,6 +139,7 @@ fun ProfileScreen(
         item { SectionHeader(stringResource(R.string.profile_section_system)) }
         item {
             Column(modifier = Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                HubMenuRow(stringResource(R.string.sources_title), stringResource(R.string.sources_subtitle), Icons.Outlined.RssFeed, onOpenSourceManager, "profile_sources")
                 HubMenuRow(stringResource(R.string.notif_title), stringResource(R.string.notif_subtitle), Icons.Outlined.Notifications, onOpenNotifications, "profile_notifications")
                 HubMenuRow(stringResource(R.string.settings_title), stringResource(R.string.settings_language), Icons.Outlined.Settings, onOpenSettings, "profile_settings")
             }

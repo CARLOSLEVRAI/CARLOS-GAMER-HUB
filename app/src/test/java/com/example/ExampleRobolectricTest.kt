@@ -85,4 +85,86 @@ class ExampleRobolectricTest {
         assertEquals("New RPG removes Denuvo protection", parsed.first().title)
         assertEquals("PC Gamer", parsed.first().sourceName)
     }
+
+    @Test
+    fun `atom feed parser extracts entry metadata and detects atom format`() {
+        val atomXml = """
+            <?xml version="1.0" encoding="utf-8"?>
+            <feed xmlns="http://www.w3.org/2005/Atom">
+              <title>The Verge Gaming</title>
+              <entry>
+                <title>New RTX Driver Boosts Frame Pacing</title>
+                <link rel="alternate" type="text/html" href="https://www.theverge.com/2026/12/driver-update?utm_source=atom" />
+                <summary type="html">&lt;p&gt;NVIDIA ships a major Game Ready update for PC gamers.&lt;/p&gt;</summary>
+                <updated>2026-12-20T12:00:00Z</updated>
+              </entry>
+            </feed>
+        """.trimIndent()
+        val src = RssFeedSource("verge", "The Verge", "https://www.theverge.com/rss/games/index.xml", FeedSection.HARDWARE, "drivers")
+        val result = RssParser.parseWithMeta(atomXml, src)
+        assertEquals("atom", result.format)
+        assertEquals(1, result.articles.size)
+        assertEquals("New RTX Driver Boosts Frame Pacing", result.articles.first().title)
+        assertEquals("nvidia", result.articles.first().category)
+    }
+
+    @Test
+    fun `rss 1_0 rdf parser handles hardware ram and peripherals inference`() {
+        val rdfXml = """
+            <?xml version="1.0" encoding="UTF-8"?>
+            <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://purl.org/rss/1.0/">
+              <item>
+                <title>Fast DDR5 Memory Kit Review</title>
+                <link>https://example.org/ram-review</link>
+                <description>Testing 64GB DDR5-6400 RAM timings on AM5.</description>
+              </item>
+              <item>
+                <title>Wireless Hall-Effect Gaming Keyboard Announced</title>
+                <link>https://example.org/kb-news</link>
+                <description>New compact mechanical keyboard peripheral.</description>
+              </item>
+            </rdf:RDF>
+        """.trimIndent()
+        val src = RssFeedSource("hw_test", "TechTest", "https://example.org/rdf", FeedSection.HARDWARE, "gpu")
+        val result = RssParser.parseWithMeta(rdfXml, src)
+        assertEquals("rss1", result.format)
+        assertEquals(2, result.articles.size)
+        assertEquals("ram", result.articles[0].category)
+        assertEquals("peripherals", result.articles[1].category)
+    }
+
+    @Test
+    fun `malformed xml recovers already parsed valid items safely`() {
+        val broken = """
+            <?xml version="1.0" encoding="UTF-8"?>
+            <rss version="2.0"><channel>
+              <item>
+                <title>Valid Scene Report on Anti-Piracy Case</title>
+                <link>https://example.org/valid-item</link>
+                <description>Industry report covering scene group legal news.</description>
+              </item>
+              <item><title>Unclosed item
+        """.trimIndent()
+        val src = RssFeedSource("cw", "Press", "https://example.org/cw", FeedSection.CRACK_WATCH, "drm", prefiltered = true)
+        val result = RssParser.parseWithMeta(broken, src)
+        assertEquals(1, result.articles.size)
+        assertEquals("scene", result.articles.first().category)
+    }
+
+    @Test
+    fun `new redesign en and ar strings resolve cleanly`() {
+        val base = ApplicationProvider.getApplicationContext<Context>()
+        assertEquals("News Sources", base.getString(R.string.sources_title))
+        assertEquals("Load 10 More", base.getString(R.string.action_load_more, 10))
+        assertEquals("1.3.0", base.getString(R.string.app_version_value))
+
+        val arConfig = Configuration(base.resources.configuration).apply {
+            val ar = Locale.forLanguageTag("ar")
+            setLocale(ar)
+            setLayoutDirection(ar)
+        }
+        val arCtx = base.createConfigurationContext(arConfig)
+        assertEquals("مصادر الأخبار", arCtx.getString(R.string.sources_title))
+        assertEquals("تحميل ١٠ إضافية", arCtx.getString(R.string.action_load_more, 10))
+    }
 }

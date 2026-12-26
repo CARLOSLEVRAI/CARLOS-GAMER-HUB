@@ -2,7 +2,7 @@
     <string name="app_name">Carlos Gamer Hub</string>
     <string name="brand_wordmark">CARLOS GAMER HUB</string>
     <string name="brand_tagline">PLAY SMARTER. TUNE BETTER.</string>
-    <string name="app_version_value">1.1.0</string>
+    <string name="app_version_value">1.3.0</string>
 
     <!-- Bottom Navigation -->
     <string name="nav_home">Home</string>
@@ -50,6 +50,7 @@
     <string name="filter_empty_title">No articles match this filter</string>
     <string name="filter_empty_desc">%1$d articles are cached. Switch filter or reset to view all reports.</string>
     <string name="action_show_all">Show All</string>
+    <string name="action_load_more">Load %1$d More</string>
     <string name="picker_search_hint">Search model, socket, VRAM…</string>
 
     <!-- Home Dashboard -->
@@ -66,6 +67,15 @@
     <string name="home_recently_viewed">Recently Viewed</string>
     <string name="home_saved_favorites">Saved Favorites</string>
     <string name="home_hub_shortcuts">Explore Modules</string>
+    <string name="home_live_engine">%1$d Live Sources</string>
+    <string name="home_hero_subtitle">Live gaming press, verified hardware launches, deals, and precision PC tools.</string>
+    <string name="home_cta_explore_news">Explore News</string>
+    <string name="home_cat_crack_desc">DRM, Denuvo &amp; preservation press</string>
+    <string name="home_cat_hw_desc">GPUs, CPUs, RAM, monitors &amp; drivers</string>
+    <string name="home_cat_deals_desc">Epic giveaways, Steam deals &amp; F2P</string>
+    <string name="home_cat_news_desc">Global gaming journalism RSS feeds</string>
+    <string name="home_cat_library_desc">FreeToGame PC discovery catalog</string>
+    <string name="home_cat_bench_desc">Manual FPS runs &amp; upgrade charts</string>
 
     <!-- Categories -->
     <string name="cat_all">All</string>
@@ -83,12 +93,15 @@
     <string name="cat_gpu">GPUs</string>
     <string name="cat_cpu">CPUs</string>
     <string name="cat_motherboard">Motherboards</string>
-    <string name="cat_storage">RAM &amp; SSDs</string>
+    <string name="cat_ram">RAM</string>
+    <string name="cat_storage">SSDs &amp; Storage</string>
     <string name="cat_laptops">Laptops</string>
     <string name="cat_monitors">Monitors</string>
     <string name="cat_drivers">Drivers</string>
+    <string name="cat_peripherals">Peripherals</string>
     <string name="cat_drm">DRM</string>
     <string name="cat_denuvo">Denuvo</string>
+    <string name="cat_scene">Scene Reports</string>
     <string name="cat_preservation">Preservation</string>
     <string name="cat_anti_piracy">Anti-Piracy</string>
 
@@ -97,9 +110,10 @@
     <string name="news_subtitle">Real-time public RSS journalism with original publisher attribution</string>
     <string name="news_search_hint">Filter headlines or sources…</string>
     <string name="news_empty_title">No cached news yet</string>
-    <string name="news_empty_desc">Tap Refresh to pull live headlines from IGN, PC Gamer, Eurogamer, PlayStation Blog, Xbox Wire, and Nintendo Life.</string>
+    <string name="news_empty_desc">Tap Refresh to pull live headlines from IGN, PC Gamer, Eurogamer, GameSpot, Polygon, Kotaku, RPS, VGC, PlayStation Blog, Xbox News, and Nintendo Life.</string>
     <string name="article_summary_label">Summary</string>
     <string name="article_attribution_note">Headline and summary retrieved from the original publisher RSS feed. Tap below to read the full story at the source.</string>
+    <string name="article_related">Related Stories</string>
 
     <!-- Crack Watch -->
     <string name="crack_title">CRACK WATCH</string>
@@ -115,16 +129,25 @@
     <string name="crack_empty_title">No DRM reports cached</string>
     <string name="crack_empty_desc">Tap Refresh to scan public journalism feeds for DRM, Denuvo, anti-piracy, and preservation reporting.</string>
 
+    <string name="crack_banner_sub">Public journalism tracking DRM, Denuvo, anti-piracy, and game preservation.</string>
+    <string name="crack_news_only_badge">Public Press Only</string>
+
     <!-- Hardware News -->
     <string name="hardware_title">Hardware News</string>
     <string name="hardware_subtitle">GPUs, CPUs, drivers, monitors, motherboards &amp; PC silicon</string>
+    <string name="hardware_banner_sub">Official press releases from NVIDIA, AMD &amp; Intel plus live hardware journalism.</string>
+    <string name="hardware_badge_official">Official + Press</string>
     <string name="hardware_empty_title">No hardware articles cached</string>
-    <string name="hardware_empty_desc">Tap Refresh to pull live stories from Tom\'s Hardware, TechPowerUp, VideoCardz, and Guru3D.</string>
+    <string name="hardware_empty_desc">Tap Refresh to pull live stories from NVIDIA, AMD, Intel, Tom\'s Hardware, TechPowerUp, Wccftech, TechSpot, Ars Technica, and Phoronix.</string>
 
     <!-- Free Games & Deals -->
     <string name="deals_title">Free Games &amp; Deals</string>
     <string name="deals_subtitle">Verified giveaways, Steam discounts &amp; permanent free-to-play titles</string>
+    <string name="deals_banner_sub">Verified limited giveaways, Steam discounts &amp; permanent free-to-play titles.</string>
+    <string name="deals_verified_badge">Verified Sources</string>
     <string name="deals_tab_all">All</string>
+    <string name="deals_tab_epic">Epic Giveaways</string>
+    <string name="deals_tab_steam">Steam Deals</string>
     <string name="deals_tab_giveaways">Giveaways</string>
     <string name="deals_tab_discounts">Discounts</string>
     <string name="deals_tab_f2p">Free-to-Play</string>
@@ -267,12 +290,35 @@
     <string name="search_hint">Search news, hardware, Crack Watch, games, deals…</string>
     <string name="search_empty_prompt">Type a keyword to search across all cached gaming modules.</string>
     <string name="search_no_results">No matching results found for \"%1$s\".</string>
+    <string name="search_history_title">Recent Searches</string>
+    <string name="search_clear_history">Clear History</string>
+    <string name="search_sort_latest">Latest</string>
+    <string name="search_sort_relevance">Relevance</string>
     <string name="favorites_title">Saved &amp; Favorites</string>
     <string name="favorites_articles">Saved Articles</string>
     <string name="favorites_games">Favorite Games</string>
     <string name="favorites_builds">Saved Builds</string>
     <string name="favorites_recent">Recently Viewed</string>
     <string name="favorites_empty">Nothing saved yet. Bookmark articles, favorite games, or save a PC build to keep it offline.</string>
+
+    <!-- News Source Manager -->
+    <string name="sources_title">News Sources</string>
+    <string name="sources_subtitle">Live RSS &amp; Atom feed health, latency &amp; controls</string>
+    <string name="sources_ok_count">%1$d Live</string>
+    <string name="sources_err_count">%1$d Failed</string>
+    <string name="sources_off_count">%1$d Disabled</string>
+    <string name="sources_refresh_btn">Refresh All</string>
+    <string name="sources_retry_failed">Retry Failed</string>
+    <string name="sources_honesty_note">Sources returning HTTP 403/404 are kept disabled with diagnostics instead of fabricating articles. You can toggle or test any feed directly below.</string>
+    <string name="sources_filter_failed">Failed</string>
+    <string name="sources_filter_disabled">Disabled</string>
+    <string name="sources_status_disabled">Disabled</string>
+    <string name="sources_status_ok">Live</string>
+    <string name="sources_status_error">Error</string>
+    <string name="sources_status_pending">Pending</string>
+    <string name="sources_meta_line">%1$d articles • Latency %2$s</string>
+    <string name="sources_never_synced">Not synced yet</string>
+    <string name="sources_test_btn">Test</string>
 
     <!-- Profile Hub -->
     <string name="profile_title">Command Center</string>
@@ -309,8 +355,8 @@
     <string name="settings_lang_en">English (LTR)</string>
     <string name="settings_lang_ar">العربية (RTL)</string>
     <string name="settings_theme">Display Theme</string>
-    <string name="settings_oled_black">Pure OLED Black</string>
-    <string name="settings_oled_desc">Deep #05070B obsidian canvas for maximum contrast</string>
+    <string name="settings_oled_black">Midnight Black (#08050D)</string>
+    <string name="settings_oled_desc">Deep Vice City midnight canvas for maximum neon contrast</string>
     <string name="settings_data">Data Management</string>
     <string name="settings_clear_cache">Clear Cached Content</string>
     <string name="settings_clear_cache_desc">Removes cached feeds while keeping bookmarks, favorites, builds, setups &amp; benchmarks</string>
@@ -322,6 +368,6 @@
     <string name="settings_privacy">Privacy Policy</string>
     <string name="settings_privacy_desc">All personal data (saved rigs, builds, benchmarks, bookmarks, and preferences) is stored locally on your device using Room and DataStore. No accounts, tracking SDKs, or personal telemetry uploads are used. External links open directly in your browser.</string>
     <string name="settings_oss">Open-Source Acknowledgements</string>
-    <string name="settings_oss_desc">Built with Kotlin, Jetpack Compose, Material 3, Navigation Compose, Room, DataStore, Retrofit, OkHttp, Moshi, and Coil.\n\nPublic Data Providers: IGN, PC Gamer, Eurogamer, PlayStation Blog, Xbox Wire, Nintendo Life, Kotaku, Tom\'s Hardware, TechPowerUp, VideoCardz, Guru3D, TorrentFreak, GamerPower API, CheapShark API, and FreeToGame API.</string>
+    <string name="settings_oss_desc">Built with Kotlin, Jetpack Compose, Material 3, Navigation Compose, Room, DataStore, Retrofit, OkHttp, Moshi, and Coil.\n\nVerified Public Data Providers: IGN, PC Gamer, Eurogamer, GameSpot, Polygon, Kotaku, Rock Paper Shotgun, VGC, Game Developer, The Verge Gaming, PlayStation Blog, Nintendo Life, DSOGaming, Google News RSS, NVIDIA Newsroom &amp; Blog, AMD Press Releases, Intel Newsroom, Tom\'s Hardware, TechPowerUp, Wccftech, TechSpot, Ars Technica, Phoronix, TorrentFreak, GamerPower API, CheapShark API, and FreeToGame API.\n\nDisabled by default due to upstream access limits: Xbox Wire direct (HTTP 403), VideoCardz (HTTP 403), Guru3D (HTTP 404).</string>
     <string name="settings_version">App Version</string>
 </resources>

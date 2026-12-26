@@ -15,51 +15,53 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import java.util.Locale
 
-private val OledElectricColorScheme = darkColorScheme(
-    primary = ElectricBlue,
-    onPrimary = TextOnElectric,
-    primaryContainer = ElectricBlueSubtle,
-    onPrimaryContainer = ElectricBlueBright,
-    secondary = CrownGold,
-    onSecondary = TextOnElectric,
-    secondaryContainer = CrownGoldSubtle,
-    onSecondaryContainer = CrownGoldBright,
-    tertiary = CyanAccent,
-    onTertiary = TextOnElectric,
-    background = ObsidianBlack,
-    onBackground = TextPrimary,
-    surface = CharcoalSurface,
-    onSurface = TextPrimary,
-    surfaceVariant = CharcoalElevated,
-    onSurfaceVariant = TextSecondary,
+private val ViceCityMidnightScheme = darkColorScheme(
+    primary = NeonMagenta,
+    onPrimary = TextOnNeon,
+    primaryContainer = NeonMagentaSubtle,
+    onPrimaryContainer = SunsetPink,
+    secondary = ElectricPurple,
+    onSecondary = SoftWhite,
+    secondaryContainer = ElectricPurpleSubtle,
+    onSecondaryContainer = MutedLavender,
+    tertiary = SunsetOrange,
+    onTertiary = TextOnNeon,
+    tertiaryContainer = SunsetOrangeSubtle,
+    onTertiaryContainer = SunsetOrange,
+    background = MidnightBlack,
+    onBackground = SoftWhite,
+    surface = DeepBlack,
+    onSurface = SoftWhite,
+    surfaceVariant = DarkPurple,
+    onSurfaceVariant = MutedLavender,
     surfaceContainerLowest = VoidBlack,
-    surfaceContainerLow = CharcoalSurface,
-    surfaceContainer = CharcoalElevated,
-    surfaceContainerHigh = CharcoalCardHigh,
-    surfaceContainerHighest = CharcoalStroke,
-    outline = CharcoalStroke,
-    outlineVariant = CharcoalDivider,
+    surfaceContainerLow = DeepBlack,
+    surfaceContainer = DarkPurple,
+    surfaceContainerHigh = DarkPurpleElevated,
+    surfaceContainerHighest = DeepViolet,
+    outline = DeepViolet,
+    outlineVariant = DarkPurpleDivider,
     error = StatusDanger,
-    onError = TextPrimary,
+    onError = SoftWhite,
     errorContainer = StatusDangerContainer,
     onErrorContainer = StatusDanger
 )
 
-private val SlateElectricColorScheme = OledElectricColorScheme.copy(
-    background = SlateBackground,
-    surface = SlateSurface,
-    surfaceVariant = SlateElevated,
-    surfaceContainerLowest = ObsidianBlack,
-    surfaceContainerLow = SlateSurface,
-    surfaceContainer = SlateElevated
+private val ViceCityDeepPurpleScheme = ViceCityMidnightScheme.copy(
+    background = DeepBlack,
+    surface = DarkPurple,
+    surfaceVariant = DarkPurpleElevated,
+    surfaceContainerLowest = MidnightBlack,
+    surfaceContainerLow = DarkPurple,
+    surfaceContainer = DarkPurpleElevated
 )
 
 val CarlosShapes = Shapes(
     extraSmall = RoundedCornerShape(6.dp),
-    small = RoundedCornerShape(10.dp),
-    medium = RoundedCornerShape(14.dp),
-    large = RoundedCornerShape(18.dp),
-    extraLarge = RoundedCornerShape(24.dp)
+    small = RoundedCornerShape(12.dp),
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(20.dp),
+    extraLarge = RoundedCornerShape(28.dp)
 )
 
 @Composable
@@ -69,7 +71,7 @@ fun CarlosGamerHubTheme(
     content: @Composable () -> Unit
 ) {
     val isArabic = languageCode == "ar"
-    val colorScheme = if (oledBlack) OledElectricColorScheme else SlateElectricColorScheme
+    val colorScheme = if (oledBlack) ViceCityMidnightScheme else ViceCityDeepPurpleScheme
     val typography = remember(isArabic) { carlosTypography(isArabic) }
     val layoutDirection = if (isArabic) LayoutDirection.Rtl else LayoutDirection.Ltr
 

@@ -26,6 +26,7 @@ class PreferencesRepository(private val context: Context) {
         val NOTIFY_CRACK_WATCH = booleanPreferencesKey("notify_crack_watch")
         val LAST_NEWS_SYNC = longPreferencesKey("last_news_sync")
         val LAST_HARDWARE_SYNC = longPreferencesKey("last_hardware_sync")
+        val LAST_CRACK_SYNC = longPreferencesKey("last_crack_sync")
         val LAST_DEALS_SYNC = longPreferencesKey("last_deals_sync")
         val LAST_GAMES_SYNC = longPreferencesKey("last_games_sync")
     }
@@ -41,6 +42,7 @@ class PreferencesRepository(private val context: Context) {
             notifyCrackWatch = prefs[Keys.NOTIFY_CRACK_WATCH] ?: false,
             lastNewsSync = prefs[Keys.LAST_NEWS_SYNC] ?: 0L,
             lastHardwareSync = prefs[Keys.LAST_HARDWARE_SYNC] ?: 0L,
+            lastCrackSync = prefs[Keys.LAST_CRACK_SYNC] ?: 0L,
             lastDealsSync = prefs[Keys.LAST_DEALS_SYNC] ?: 0L,
             lastGamesSync = prefs[Keys.LAST_GAMES_SYNC] ?: 0L
         )
@@ -74,10 +76,17 @@ class PreferencesRepository(private val context: Context) {
         context.dataStore.edit { it[Keys.NOTIFY_CRACK_WATCH] = enabled }
     }
 
-    suspend fun updateLastSync(news: Long? = null, hardware: Long? = null, deals: Long? = null, games: Long? = null) {
+    suspend fun updateLastSync(
+        news: Long? = null,
+        hardware: Long? = null,
+        crack: Long? = null,
+        deals: Long? = null,
+        games: Long? = null
+    ) {
         context.dataStore.edit { prefs ->
             news?.let { prefs[Keys.LAST_NEWS_SYNC] = it }
             hardware?.let { prefs[Keys.LAST_HARDWARE_SYNC] = it }
+            crack?.let { prefs[Keys.LAST_CRACK_SYNC] = it }
             deals?.let { prefs[Keys.LAST_DEALS_SYNC] = it }
             games?.let { prefs[Keys.LAST_GAMES_SYNC] = it }
         }

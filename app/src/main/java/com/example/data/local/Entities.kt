@@ -11,7 +11,7 @@ data class ArticleEntity(
     val url: String,
     val sourceName: String,
     val section: String,        // gaming | hardware | crack_watch
-    val category: String,       // pc | playstation | xbox | nintendo | steam | epic | industry | nvidia | amd | intel | gpu | cpu | drivers | drm
+    val category: String,       // pc | playstation | xbox | nintendo | steam | epic | industry | nvidia | amd | intel | gpu | cpu | motherboard | ram | storage | laptops | monitors | drivers | peripherals | denuvo | drm | scene | anti_piracy | preservation
     val imageUrl: String?,
     val publishedAt: Long,
     val publishedLabel: String,
@@ -125,11 +125,36 @@ data class UpgradeHistoryEntity(
 
 @Entity(tableName = "recently_viewed")
 data class RecentlyViewedEntity(
-    @PrimaryKey val itemKey: String, // e.g., "article:abc", "game:123", "deal:xyz"
+    @PrimaryKey val itemKey: String,
     val itemType: String,            // article | game | deal
     val itemId: String,
     val title: String,
     val subtitle: String,
     val imageUrl: String?,
     val viewedAt: Long = System.currentTimeMillis()
+)
+
+@Entity(tableName = "news_sources")
+data class NewsSourceEntity(
+    @PrimaryKey val id: String,
+    val name: String,
+    val url: String,
+    val section: String,            // gaming | hardware | crack_watch
+    val defaultCategory: String,
+    val prefiltered: Boolean = false,
+    val isEnabled: Boolean = true,
+    val feedFormat: String = "unknown", // rss2 | rss1 | atom | unknown
+    val lastStatus: String = "pending", // ok | error | disabled | pending
+    val lastError: String? = null,
+    val statusNote: String? = null,
+    val lastSuccessAt: Long = 0L,
+    val lastAttemptAt: Long = 0L,
+    val articleCount: Int = 0,
+    val latencyMs: Long = 0L
+)
+
+@Entity(tableName = "search_history")
+data class SearchHistoryEntity(
+    @PrimaryKey val query: String,
+    val searchedAt: Long = System.currentTimeMillis()
 )

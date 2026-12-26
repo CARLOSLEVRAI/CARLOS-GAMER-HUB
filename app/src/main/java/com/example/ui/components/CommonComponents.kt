@@ -45,6 +45,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -61,10 +62,13 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.example.R
 import com.example.data.model.CrackStatus
-import com.example.ui.theme.CharcoalElevated
-import com.example.ui.theme.CharcoalStroke
-import com.example.ui.theme.ElectricBlue
-import com.example.ui.theme.ElectricBlueSubtle
+import com.example.ui.theme.DarkPurple
+import com.example.ui.theme.DeepViolet
+import com.example.ui.theme.ElectricPurple
+import com.example.ui.theme.MidnightBlack
+import com.example.ui.theme.NeonMagenta
+import com.example.ui.theme.NeonMagentaSubtle
+import com.example.ui.theme.SoftWhite
 import com.example.ui.theme.StatusDanger
 import com.example.ui.theme.StatusDangerContainer
 import com.example.ui.theme.StatusInfo
@@ -75,12 +79,15 @@ import com.example.ui.theme.StatusSuccess
 import com.example.ui.theme.StatusSuccessContainer
 import com.example.ui.theme.StatusWarning
 import com.example.ui.theme.StatusWarningContainer
+import com.example.ui.theme.SunsetOrange
+import com.example.ui.theme.SunsetPink
+import com.example.ui.theme.TextOnNeon
 
 @Composable
 fun CarlosCard(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
-    borderColor: Color = MaterialTheme.colorScheme.outline.copy(alpha = 0.65f),
+    borderColor: Color = DeepViolet.copy(alpha = 0.85f),
     containerColor: Color = MaterialTheme.colorScheme.surface,
     contentPadding: PaddingValues = PaddingValues(14.dp),
     content: @Composable ColumnScope.() -> Unit
@@ -97,10 +104,30 @@ fun CarlosCard(
         modifier = cardModifier,
         shape = MaterialTheme.shapes.medium,
         color = containerColor,
-        border = BorderStroke(1.dp, borderColor),
-        tonalElevation = 0.dp
+        border = BorderStroke(
+            width = 1.dp,
+            brush = Brush.verticalGradient(
+                listOf(
+                    borderColor.copy(alpha = (borderColor.alpha * 1.15f).coerceAtMost(1f)),
+                    borderColor.copy(alpha = (borderColor.alpha * 0.42f).coerceAtLeast(0.18f))
+                )
+            )
+        ),
+        tonalElevation = 1.dp
     ) {
-        Column(modifier = Modifier.padding(contentPadding), content = content)
+        Column(
+            modifier = Modifier
+                .background(
+                    Brush.verticalGradient(
+                        listOf(
+                            Color.White.copy(alpha = 0.03f),
+                            Color.Transparent
+                        )
+                    )
+                )
+                .padding(contentPadding),
+            content = content
+        )
     }
 }
 
@@ -116,7 +143,7 @@ fun StatusPill(
         modifier = modifier,
         shape = RoundedCornerShape(999.dp),
         color = backgroundColor,
-        border = BorderStroke(0.75.dp, textColor.copy(alpha = 0.35f))
+        border = BorderStroke(0.75.dp, textColor.copy(alpha = 0.42f))
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
@@ -166,7 +193,7 @@ fun OfflineBanner(isOnline: Boolean, modifier: Modifier = Modifier) {
     Surface(
         modifier = modifier.fillMaxWidth(),
         color = StatusWarningContainer,
-        border = BorderStroke(0.5.dp, StatusWarning.copy(alpha = 0.4f))
+        border = BorderStroke(0.5.dp, StatusWarning.copy(alpha = 0.45f))
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
@@ -191,8 +218,8 @@ fun OfflineBanner(isOnline: Boolean, modifier: Modifier = Modifier) {
 @Composable
 fun InfoNoticeBanner(
     text: String,
-    accent: Color = ElectricBlue,
-    background: Color = ElectricBlueSubtle,
+    accent: Color = NeonMagenta,
+    background: Color = NeonMagentaSubtle,
     icon: ImageVector = Icons.Outlined.Info,
     modifier: Modifier = Modifier
 ) {
@@ -200,7 +227,7 @@ fun InfoNoticeBanner(
         modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.small,
         color = background,
-        border = BorderStroke(1.dp, accent.copy(alpha = 0.35f))
+        border = BorderStroke(1.dp, accent.copy(alpha = 0.4f))
     ) {
         Row(
             modifier = Modifier.padding(12.dp),
@@ -246,23 +273,25 @@ fun SectionHeader(
         ) {
             Box(
                 modifier = Modifier
-                    .width(3.dp)
+                    .width(3.5.dp)
                     .height(18.dp)
                     .clip(RoundedCornerShape(2.dp))
-                    .background(MaterialTheme.colorScheme.primary)
+                    .background(
+                        Brush.verticalGradient(listOf(NeonMagenta, SunsetOrange))
+                    )
             )
             if (icon != null) {
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
+                    tint = SunsetPink,
                     modifier = Modifier.size(18.dp)
                 )
             }
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleLarge,
-                color = MaterialTheme.colorScheme.onBackground,
+                color = SoftWhite,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -272,7 +301,8 @@ fun SectionHeader(
                 Text(
                     text = actionLabel,
                     style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.primary
+                    color = SunsetPink,
+                    fontWeight = FontWeight.SemiBold
                 )
             }
         }
@@ -288,43 +318,46 @@ fun SubScreenTopBar(
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.background
+        color = MidnightBlack.copy(alpha = 0.92f)
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 8.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            IconButton(
-                onClick = onBack,
-                modifier = Modifier.testTag("back_button")
+        Column {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = stringResource(R.string.action_back),
-                    tint = MaterialTheme.colorScheme.onBackground
-                )
-            }
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = MaterialTheme.colorScheme.onBackground,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                if (!subtitle.isNullOrBlank()) {
+                IconButton(
+                    onClick = onBack,
+                    modifier = Modifier.testTag("back_button")
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = stringResource(R.string.action_back),
+                        tint = SoftWhite
+                    )
+                }
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = subtitle,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        text = title,
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = SoftWhite,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
+                    if (!subtitle.isNullOrBlank()) {
+                        Text(
+                            text = subtitle,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
                 }
+                actions()
             }
-            actions()
+            MetallicAccentDivider(accent = NeonMagenta.copy(alpha = 0.6f))
         }
     }
 }
@@ -334,20 +367,30 @@ fun AsyncThumbnail(
     imageUrl: String?,
     contentDescription: String,
     modifier: Modifier = Modifier,
-    fallbackDrawable: Int = R.drawable.img_hardware_banner,
+    fallbackDrawable: Int = R.drawable.vc_hw_gpu_neon,
     cornerRadius: Dp = 12.dp
 ) {
+    val context = androidx.compose.ui.platform.LocalContext.current
     val previewPainter = if (LocalInspectionMode.current) painterResource(fallbackDrawable) else null
-    val model: Any = if (!imageUrl.isNullOrBlank()) imageUrl else fallbackDrawable
+    val request = androidx.compose.runtime.remember(context, imageUrl, fallbackDrawable) {
+        coil.request.ImageRequest.Builder(context)
+            .data(if (!imageUrl.isNullOrBlank()) imageUrl else fallbackDrawable)
+            .crossfade(220)
+            .memoryCachePolicy(coil.request.CachePolicy.ENABLED)
+            .diskCachePolicy(coil.request.CachePolicy.ENABLED)
+            .error(fallbackDrawable)
+            .fallback(fallbackDrawable)
+            .build()
+    }
 
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(cornerRadius))
-            .background(CharcoalElevated),
+            .background(DarkPurple),
         contentAlignment = Alignment.Center
     ) {
         AsyncImage(
-            model = model,
+            model = request,
             contentDescription = contentDescription,
             placeholder = previewPainter,
             error = painterResource(fallbackDrawable),
@@ -375,15 +418,17 @@ fun EmptyStateView(
     ) {
         Surface(
             shape = CircleShape,
-            color = ElectricBlueSubtle,
-            border = BorderStroke(1.dp, ElectricBlue.copy(alpha = 0.3f)),
-            modifier = Modifier.size(64.dp)
+            color = NeonMagentaSubtle,
+            border = BorderStroke(1.dp, Brush.sweepGradient(listOf(NeonMagenta, ElectricPurple, SunsetOrange, NeonMagenta))),
+            modifier = Modifier
+                .size(68.dp)
+                .shadow(10.dp, CircleShape, ambientColor = NeonMagenta, spotColor = ElectricPurple)
         ) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = ElectricBlue,
+                    tint = SunsetPink,
                     modifier = Modifier.size(30.dp)
                 )
             }
@@ -392,7 +437,7 @@ fun EmptyStateView(
         Text(
             text = title,
             style = MaterialTheme.typography.titleLarge,
-            color = MaterialTheme.colorScheme.onBackground,
+            color = SoftWhite,
             textAlign = TextAlign.Center
         )
         Spacer(Modifier.height(6.dp))
@@ -404,19 +449,11 @@ fun EmptyStateView(
         )
         if (actionLabel != null && onAction != null) {
             Spacer(Modifier.height(18.dp))
-            Button(
-                onClick = onAction,
-                shape = MaterialTheme.shapes.small,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    contentColor = MaterialTheme.colorScheme.onPrimary
-                ),
-                modifier = Modifier.heightIn(min = 48.dp)
-            ) {
-                Icon(Icons.Outlined.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(8.dp))
-                Text(text = actionLabel, style = MaterialTheme.typography.labelLarge)
-            }
+            PrimaryActionButton(
+                text = actionLabel,
+                icon = Icons.Outlined.Refresh,
+                onClick = onAction
+            )
         }
     }
 }
@@ -426,7 +463,7 @@ fun ShimmerPulseCard(modifier: Modifier = Modifier, height: Dp = 96.dp) {
     val transition = rememberInfiniteTransition(label = "shimmer")
     val alpha by transition.animateFloat(
         initialValue = 0.25f,
-        targetValue = 0.6f,
+        targetValue = 0.65f,
         animationSpec = infiniteRepeatable(
             animation = tween(900, easing = LinearEasing),
             repeatMode = RepeatMode.Reverse
@@ -441,9 +478,9 @@ fun ShimmerPulseCard(modifier: Modifier = Modifier, height: Dp = 96.dp) {
             .background(
                 Brush.horizontalGradient(
                     listOf(
-                        CharcoalElevated.copy(alpha = alpha),
-                        CharcoalStroke.copy(alpha = alpha * 0.8f),
-                        CharcoalElevated.copy(alpha = alpha)
+                        DarkPurple.copy(alpha = alpha),
+                        DeepViolet.copy(alpha = alpha * 0.85f),
+                        DarkPurple.copy(alpha = alpha)
                     )
                 )
             )
@@ -457,16 +494,12 @@ fun FilterChipPill(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val bg by animateColorAsState(
-        if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
-        label = "chip_bg"
-    )
     val fg by animateColorAsState(
-        if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+        if (selected) TextOnNeon else MaterialTheme.colorScheme.onSurfaceVariant,
         label = "chip_fg"
     )
     val border by animateColorAsState(
-        if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
+        if (selected) SunsetPink else DeepViolet,
         label = "chip_border"
     )
 
@@ -481,17 +514,27 @@ fun FilterChipPill(
         Box(contentAlignment = Alignment.Center) {
             Surface(
                 shape = RoundedCornerShape(999.dp),
-                color = bg,
+                color = Color.Transparent,
                 border = BorderStroke(1.dp, border)
             ) {
-                Text(
-                    text = label,
-                    style = MaterialTheme.typography.labelMedium,
-                    color = fg,
-                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
-                    maxLines = 1
-                )
+                Box(
+                    modifier = Modifier.background(
+                        if (selected) {
+                            Brush.horizontalGradient(listOf(NeonMagenta, SunsetPink))
+                        } else {
+                            Brush.horizontalGradient(listOf(DarkPurple, DarkPurple))
+                        }
+                    )
+                ) {
+                    Text(
+                        text = label,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = fg,
+                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+                        maxLines = 1
+                    )
+                }
             }
         }
     }
@@ -505,21 +548,49 @@ fun PrimaryActionButton(
     icon: ImageVector? = null,
     enabled: Boolean = true
 ) {
+    val shape = MaterialTheme.shapes.small
+    val backgroundBrush = if (enabled) {
+        Brush.horizontalGradient(listOf(NeonMagenta, ElectricPurple))
+    } else {
+        Brush.horizontalGradient(listOf(DarkPurple, DarkPurple))
+    }
     Button(
         onClick = onClick,
         enabled = enabled,
-        shape = MaterialTheme.shapes.small,
+        shape = shape,
+        contentPadding = PaddingValues(horizontal = 18.dp, vertical = 12.dp),
         colors = ButtonDefaults.buttonColors(
-            containerColor = MaterialTheme.colorScheme.primary,
-            contentColor = MaterialTheme.colorScheme.onPrimary
+            containerColor = Color.Transparent,
+            contentColor = SoftWhite,
+            disabledContainerColor = Color.Transparent,
+            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant
         ),
-        modifier = modifier.heightIn(min = 48.dp)
+        modifier = modifier
+            .heightIn(min = 48.dp)
+            .then(
+                if (enabled) Modifier.shadow(8.dp, shape, ambientColor = NeonMagenta, spotColor = ElectricPurple)
+                else Modifier
+            )
+            .clip(shape)
+            .background(backgroundBrush)
     ) {
-        if (icon != null) {
-            Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(8.dp))
+        Row(
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            if (icon != null) {
+                Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp), tint = if (enabled) SoftWhite else MaterialTheme.colorScheme.onSurfaceVariant)
+                Spacer(Modifier.width(8.dp))
+            }
+            Text(
+                text = text,
+                style = MaterialTheme.typography.labelLarge,
+                color = if (enabled) SoftWhite else MaterialTheme.colorScheme.onSurfaceVariant,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
         }
-        Text(text = text, style = MaterialTheme.typography.labelLarge)
     }
 }
 
@@ -533,12 +604,15 @@ fun SecondaryActionButton(
     OutlinedButton(
         onClick = onClick,
         shape = MaterialTheme.shapes.small,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-        colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
+        border = BorderStroke(1.dp, Brush.horizontalGradient(listOf(ElectricPurple, SunsetPink.copy(alpha = 0.6f)))),
+        colors = ButtonDefaults.outlinedButtonColors(
+            containerColor = DarkPurple.copy(alpha = 0.65f),
+            contentColor = SoftWhite
+        ),
         modifier = modifier.heightIn(min = 48.dp)
     ) {
         if (icon != null) {
-            Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp))
+            Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp), tint = SunsetPink)
             Spacer(Modifier.width(8.dp))
         }
         Text(text = text, style = MaterialTheme.typography.labelLarge)

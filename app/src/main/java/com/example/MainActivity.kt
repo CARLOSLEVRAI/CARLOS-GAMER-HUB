@@ -5,20 +5,32 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Home
@@ -32,26 +44,30 @@ import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -82,12 +98,20 @@ import com.example.ui.screens.NotificationsScreen
 import com.example.ui.screens.PcBuilderScreen
 import com.example.ui.screens.ProfileScreen
 import com.example.ui.screens.SettingsScreen
+import com.example.ui.screens.SourceManagerScreen
 import com.example.ui.screens.SplashScreen
 import com.example.ui.theme.CarlosGamerHubTheme
-import com.example.ui.theme.ElectricBlue
-import com.example.ui.theme.ElectricBlueBright
-import com.example.ui.theme.ElectricBlueSubtle
-import com.example.ui.theme.TextSecondary
+import com.example.ui.theme.DarkPurple
+import com.example.ui.theme.DeepViolet
+import com.example.ui.theme.ElectricPurple
+import com.example.ui.theme.GlassPurple
+import com.example.ui.theme.MidnightBlack
+import com.example.ui.theme.MutedLavender
+import com.example.ui.theme.NeonMagenta
+import com.example.ui.theme.NeonMagentaSubtle
+import com.example.ui.theme.SoftWhite
+import com.example.ui.theme.SunsetOrange
+import com.example.ui.theme.SunsetPink
 import com.example.ui.viewmodel.MainViewModel
 import com.example.ui.viewmodel.ToolsViewModel
 import java.net.URLDecoder
@@ -169,6 +193,11 @@ private fun CarlosGamerHubRoot(
     val recentlyViewed by mainVm.recentlyViewed.collectAsStateWithLifecycle()
     val searchQuery by mainVm.searchQuery.collectAsStateWithLifecycle()
     val searchResults by mainVm.globalSearchResults.collectAsStateWithLifecycle()
+    val newsSources by mainVm.newsSources.collectAsStateWithLifecycle()
+    val searchHistory by mainVm.searchHistory.collectAsStateWithLifecycle()
+    val testingSourceId by mainVm.testingSourceId.collectAsStateWithLifecycle()
+    val sourceTestReport by mainVm.sourceTestReport.collectAsStateWithLifecycle()
+    val activeSourceCount = remember(newsSources) { newsSources.count { it.isEnabled } }
 
     val fpsA by toolsVm.configA.collectAsStateWithLifecycle()
     val fpsB by toolsVm.configB.collectAsStateWithLifecycle()
@@ -242,40 +271,11 @@ private fun CarlosGamerHubRoot(
             snackbarHost = { SnackbarHost(snackbarHostState) },
             bottomBar = {
                 if (showChrome && !useRail) {
-                    NavigationBar(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
-                        tonalElevation = 0.dp,
-                        windowInsets = WindowInsets.navigationBars
-                    ) {
-                        bottomTabs.forEach { tab ->
-                            val selected = currentRoute == tab.route
-                            NavigationBarItem(
-                                selected = selected,
-                                onClick = { navigateTab(tab.route) },
-                                icon = {
-                                    Icon(
-                                        imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
-                                        contentDescription = stringResource(tab.labelRes)
-                                    )
-                                },
-                                label = {
-                                    Text(
-                                        text = stringResource(tab.labelRes),
-                                        style = MaterialTheme.typography.labelSmall,
-                                        maxLines = 1
-                                    )
-                                },
-                                colors = NavigationBarItemDefaults.colors(
-                                    selectedIconColor = ElectricBlueBright,
-                                    selectedTextColor = ElectricBlueBright,
-                                    unselectedIconColor = TextSecondary,
-                                    unselectedTextColor = TextSecondary,
-                                    indicatorColor = ElectricBlueSubtle
-                                ),
-                                modifier = Modifier.testTag(tab.testTag)
-                            )
-                        }
-                    }
+                    ViceCityFloatingNavBar(
+                        tabs = bottomTabs,
+                        currentRoute = currentRoute,
+                        onSelectTab = ::navigateTab
+                    )
                 }
             }
         ) { innerPadding ->
@@ -286,7 +286,7 @@ private fun CarlosGamerHubRoot(
             ) {
                 if (showChrome && useRail) {
                     NavigationRail(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+                        containerColor = MidnightBlack,
                         modifier = Modifier
                             .fillMaxHeight()
                             .windowInsetsPadding(WindowInsets.navigationBars)
@@ -306,11 +306,11 @@ private fun CarlosGamerHubRoot(
                                     Text(stringResource(tab.labelRes), style = MaterialTheme.typography.labelSmall)
                                 },
                                 colors = NavigationRailItemDefaults.colors(
-                                    selectedIconColor = ElectricBlueBright,
-                                    selectedTextColor = ElectricBlueBright,
-                                    unselectedIconColor = TextSecondary,
-                                    unselectedTextColor = TextSecondary,
-                                    indicatorColor = ElectricBlueSubtle
+                                    selectedIconColor = NeonMagenta,
+                                    selectedTextColor = SunsetPink,
+                                    unselectedIconColor = MutedLavender,
+                                    unselectedTextColor = MutedLavender,
+                                    indicatorColor = NeonMagentaSubtle
                                 ),
                                 modifier = Modifier.testTag(tab.testTag)
                             )
@@ -349,12 +349,14 @@ private fun CarlosGamerHubRoot(
                                     recentlyViewed = recentlyViewed,
                                     bookmarkedArticles = bookmarkedArticles,
                                     favoriteGames = favoriteGames,
+                                    activeSourceCount = activeSourceCount,
                                     isRefreshing = isRefreshing,
                                     lastSyncMillis = prefs.lastNewsSync,
                                     languageCode = prefs.languageCode,
                                     onRefresh = mainVm::refreshAll,
                                     onOpenSearch = { navController.navigate(Routes.GLOBAL_SEARCH) },
                                     onOpenNotifications = { navController.navigate(Routes.NOTIFICATIONS) },
+                                    onOpenSourceManager = { navController.navigate(Routes.SOURCE_MANAGER) },
                                     onOpenNews = { navigateTab(Routes.NEWS) },
                                     onOpenHardware = { navController.navigate(Routes.HARDWARE_NEWS) },
                                     onOpenCrackWatch = { navController.navigate(Routes.CRACK_WATCH) },
@@ -388,7 +390,8 @@ private fun CarlosGamerHubRoot(
                                     onToggleBookmark = mainVm::toggleArticleBookmark,
                                     onOpenHardware = { navController.navigate(Routes.HARDWARE_NEWS) },
                                     onOpenCrackWatch = { navController.navigate(Routes.CRACK_WATCH) },
-                                    onOpenDeals = { navController.navigate(Routes.DEALS) }
+                                    onOpenDeals = { navController.navigate(Routes.DEALS) },
+                                    onOpenSourceManager = { navController.navigate(Routes.SOURCE_MANAGER) }
                                 )
                             }
 
@@ -421,6 +424,7 @@ private fun CarlosGamerHubRoot(
                                     savedCount = bookmarkedArticles.size + favoriteGames.size,
                                     buildsCount = savedBuilds.size,
                                     benchmarksCount = benchmarks.size,
+                                    activeSourceCount = activeSourceCount,
                                     languageCode = prefs.languageCode,
                                     onOpenMySetup = { navController.navigate(Routes.MY_SETUP) },
                                     onOpenBenchmarks = { navController.navigate(Routes.BENCHMARK_HUB) },
@@ -429,6 +433,7 @@ private fun CarlosGamerHubRoot(
                                     onOpenHardware = { navController.navigate(Routes.HARDWARE_NEWS) },
                                     onOpenDeals = { navController.navigate(Routes.DEALS) },
                                     onOpenLibrary = { navController.navigate(Routes.GAME_LIBRARY) },
+                                    onOpenSourceManager = { navController.navigate(Routes.SOURCE_MANAGER) },
                                     onOpenNotifications = { navController.navigate(Routes.NOTIFICATIONS) },
                                     onOpenSettings = { navController.navigate(Routes.SETTINGS) }
                                 )
@@ -438,8 +443,11 @@ private fun CarlosGamerHubRoot(
                                 CrackWatchScreen(
                                     articles = crackWatchNews,
                                     isRefreshing = isRefreshing,
+                                    lastSyncMillis = prefs.lastCrackSync,
+                                    languageCode = prefs.languageCode,
                                     onBack = { navController.popBackStack() },
                                     onRefresh = mainVm::refreshCrackWatch,
+                                    onOpenSourceManager = { navController.navigate(Routes.SOURCE_MANAGER) },
                                     onArticleClick = { openArticle(it.id) },
                                     onToggleBookmark = mainVm::toggleArticleBookmark
                                 )
@@ -449,8 +457,11 @@ private fun CarlosGamerHubRoot(
                                 HardwareNewsScreen(
                                     articles = hardwareNews,
                                     isRefreshing = isRefreshing,
+                                    lastSyncMillis = prefs.lastHardwareSync,
+                                    languageCode = prefs.languageCode,
                                     onBack = { navController.popBackStack() },
                                     onRefresh = mainVm::refreshHardwareNews,
+                                    onOpenSourceManager = { navController.navigate(Routes.SOURCE_MANAGER) },
                                     onArticleClick = { openArticle(it.id) },
                                     onToggleBookmark = mainVm::toggleArticleBookmark
                                 )
@@ -460,9 +471,27 @@ private fun CarlosGamerHubRoot(
                                 DealsScreen(
                                     deals = deals,
                                     isRefreshing = isRefreshing,
+                                    lastSyncMillis = prefs.lastDealsSync,
+                                    languageCode = prefs.languageCode,
                                     onBack = { navController.popBackStack() },
                                     onRefresh = mainVm::refreshDeals,
                                     onDealClick = { openDeal(it.id) }
+                                )
+                            }
+
+                            composable(Routes.SOURCE_MANAGER) {
+                                SourceManagerScreen(
+                                    sources = newsSources,
+                                    isRefreshing = isRefreshing,
+                                    testingSourceId = testingSourceId,
+                                    lastTestReport = sourceTestReport,
+                                    languageCode = prefs.languageCode,
+                                    onBack = { navController.popBackStack() },
+                                    onRefreshAll = mainVm::refreshAll,
+                                    onRetryFailed = mainVm::retryFailedSources,
+                                    onTestSource = mainVm::testSource,
+                                    onToggleEnabled = mainVm::setSourceEnabled,
+                                    onDismissTestReport = mainVm::dismissSourceTestReport
                                 )
                             }
 
@@ -509,7 +538,11 @@ private fun CarlosGamerHubRoot(
                                 GlobalSearchScreen(
                                     query = searchQuery,
                                     results = searchResults,
+                                    searchHistory = searchHistory,
                                     onQueryChange = mainVm::updateSearchQuery,
+                                    onCommitSearch = mainVm::commitSearchQuery,
+                                    onDeleteHistory = mainVm::deleteSearchHistoryItem,
+                                    onClearHistory = mainVm::clearSearchHistory,
                                     onBack = { navController.popBackStack() },
                                     onArticleClick = { openArticle(it.id) },
                                     onGameClick = { openGame(it.id) },
@@ -559,6 +592,7 @@ private fun CarlosGamerHubRoot(
                                     onSelectLanguage = mainVm::setLanguage,
                                     onToggleOledBlack = mainVm::setOledBlack,
                                     onOpenNotifications = { navController.navigate(Routes.NOTIFICATIONS) },
+                                    onOpenSourceManager = { navController.navigate(Routes.SOURCE_MANAGER) },
                                     onClearCache = mainVm::clearCache
                                 )
                             }
@@ -569,10 +603,17 @@ private fun CarlosGamerHubRoot(
                             ) { entry ->
                                 val raw = entry.arguments?.getString("articleId").orEmpty()
                                 val decoded = URLDecoder.decode(raw, "UTF-8")
+                                val current = allArticles.find { it.id == decoded }
+                                val related = remember(current?.id, allArticles) {
+                                    if (current == null) emptyList()
+                                    else allArticles.filter { it.section == current.section && it.id != current.id }.take(6)
+                                }
                                 ArticleDetailScreen(
-                                    article = allArticles.find { it.id == decoded },
+                                    article = current,
+                                    relatedArticles = related,
                                     onBack = { navController.popBackStack() },
-                                    onToggleBookmark = mainVm::toggleArticleBookmark
+                                    onToggleBookmark = mainVm::toggleArticleBookmark,
+                                    onOpenRelated = { openArticle(it.id) }
                                 )
                             }
 
@@ -600,6 +641,137 @@ private fun CarlosGamerHubRoot(
                                     onBack = { navController.popBackStack() },
                                     onToggleFavorite = mainVm::toggleGameFavorite,
                                     onFetchFullDetails = mainVm::loadGameDetails
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Luxury Vice City floating bottom navigation capsule with dark purple glass surface,
+ * neon magenta / electric purple / sunset orange rim border, and smooth active glow pill.
+ */
+@Composable
+private fun ViceCityFloatingNavBar(
+    tabs: List<BottomNavTab>,
+    currentRoute: String?,
+    onSelectTab: (String) -> Unit
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .windowInsetsPadding(WindowInsets.navigationBars)
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth()
+                .shadow(
+                    elevation = 16.dp,
+                    shape = RoundedCornerShape(28.dp),
+                    ambientColor = NeonMagenta.copy(alpha = 0.55f),
+                    spotColor = ElectricPurple.copy(alpha = 0.6f)
+                ),
+            shape = RoundedCornerShape(28.dp),
+            color = GlassPurple,
+            border = BorderStroke(
+                width = 1.dp,
+                brush = Brush.horizontalGradient(
+                    listOf(
+                        NeonMagenta.copy(alpha = 0.68f),
+                        DeepViolet.copy(alpha = 0.85f),
+                        SunsetOrange.copy(alpha = 0.48f),
+                        ElectricPurple.copy(alpha = 0.72f)
+                    )
+                )
+            )
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(
+                        Brush.verticalGradient(
+                            listOf(
+                                SoftWhite.copy(alpha = 0.06f),
+                                MidnightBlack.copy(alpha = 0.25f)
+                            )
+                        )
+                    )
+                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                tabs.forEach { tab ->
+                    val selected = currentRoute == tab.route
+                    val iconTint by animateColorAsState(
+                        if (selected) SunsetPink else MutedLavender.copy(alpha = 0.78f),
+                        label = "nav_icon_${tab.route}"
+                    )
+                    val textTint by animateColorAsState(
+                        if (selected) SoftWhite else MutedLavender.copy(alpha = 0.72f),
+                        label = "nav_text_${tab.route}"
+                    )
+
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .heightIn(min = 50.dp)
+                            .clip(RoundedCornerShape(20.dp))
+                            .then(
+                                if (selected) {
+                                    Modifier.background(
+                                        Brush.horizontalGradient(
+                                            listOf(
+                                                NeonMagenta.copy(alpha = 0.28f),
+                                                ElectricPurple.copy(alpha = 0.32f)
+                                            )
+                                        )
+                                    )
+                                } else Modifier
+                            )
+                            .clickable(
+                                interactionSource = remember { MutableInteractionSource() },
+                                indication = null,
+                                onClick = { onSelectTab(tab.route) }
+                            )
+                            .testTag(tab.testTag),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center,
+                            modifier = Modifier.padding(horizontal = 4.dp, vertical = 6.dp)
+                        ) {
+                            Icon(
+                                imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
+                                contentDescription = stringResource(tab.labelRes),
+                                tint = iconTint,
+                                modifier = Modifier.size(21.dp)
+                            )
+                            Spacer(Modifier.height(2.dp))
+                            Text(
+                                text = stringResource(tab.labelRes),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = textTint,
+                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            if (selected) {
+                                Spacer(Modifier.height(2.dp))
+                                Box(
+                                    modifier = Modifier
+                                        .width(18.dp)
+                                        .height(2.dp)
+                                        .clip(RoundedCornerShape(999.dp))
+                                        .background(
+                                            Brush.horizontalGradient(listOf(NeonMagenta, SunsetOrange))
+                                        )
                                 )
                             }
                         }

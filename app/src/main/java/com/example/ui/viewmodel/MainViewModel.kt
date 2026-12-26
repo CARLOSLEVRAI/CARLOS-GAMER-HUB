@@ -6,12 +6,15 @@ import androidx.lifecycle.viewModelScope
 import com.example.data.local.ArticleEntity
 import com.example.data.local.DealEntity
 import com.example.data.local.GameEntity
+import com.example.data.local.NewsSourceEntity
 import com.example.data.local.PreferencesRepository
 import com.example.data.local.RecentlyViewedEntity
+import com.example.data.local.SearchHistoryEntity
 import com.example.data.model.UserPreferences
 import com.example.data.repository.ContentRepository
 import com.example.data.repository.NetworkMonitor
 import com.example.data.repository.RefreshOutcome
+import com.example.data.repository.SourceFetchReport
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -28,9 +31,11 @@ data class GlobalSearchResults(
     val games: List<GameEntity> = emptyList(),
     val deals: List<DealEntity> = emptyList()
 ) {
+    val totalCount: Int
+        get() = gamingArticles.size + hardwareArticles.size + crackWatchArticles.size + games.size + deals.size
+
     val isEmpty: Boolean
-        get() = gamingArticles.isEmpty() && hardwareArticles.isEmpty() &&
-            crackWatchArticles.isEmpty() && games.isEmpty() && deals.isEmpty()
+        get() = totalCount == 0
 }
 
 class MainViewModel(
@@ -74,8 +79,20 @@ class MainViewModel(
     val recentlyViewed: StateFlow<List<RecentlyViewedEntity>> = contentRepo.recentlyViewed
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
+    val newsSources: StateFlow<List<NewsSourceEntity>> = contentRepo.newsSources
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    val searchHistory: StateFlow<List<SearchHistoryEntity>> = contentRepo.searchHistory
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
     private val _isRefreshing = MutableStateFlow(false)
     val isRefreshing: StateFlow<Boolean> = _isRefreshing.asStateFlow()
+
+    private val _testingSourceId = MutableStateFlow<String?>(null)
+    val testingSourceId: StateFlow<String?> = _testingSourceId.asStateFlow()
+
+    private val _sourceTestReport = MutableStateFlow<SourceFetchReport?>(null)
+    val sourceTestReport: StateFlow<SourceFetchReport?> = _sourceTestReport.asStateFlow()
 
     private val _lastSyncMessage = MutableStateFlow<RefreshOutcome?>(null)
     val lastSyncMessage: StateFlow<RefreshOutcome?> = _lastSyncMessage.asStateFlow()
@@ -125,8 +142,11 @@ class MainViewModel(
     fun triggerInitialRefreshIfOnline() {
         if (initialFetchTriggered) return
         initialFetchTriggered = true
-        if (isOnline.value) {
-            refreshAll()
+        viewModelScope.launch {
+            contentRepo.ensureSourcesSeeded()
+            if (isOnline.value) {
+                refreshAll()
+            }
         }
     }
 
@@ -184,12 +204,52 @@ class MainViewModel(
         }
     }
 
+    fun retryFailedSources() {
+        if (_isRefreshing.value) return
+        viewModelScope.launch {
+            _isRefreshing.value = true
+            _lastSyncMessage.value = contentRepo.retryFailedSources()
+            _isRefreshing.value = false
+        }
+    }
+
+    fun testSource(sourceId: String) {
+        if (_testingSourceId.value != null) return
+        viewModelScope.launch {
+            _testingSourceId.value = sourceId
+            _sourceTestReport.value = contentRepo.testSource(sourceId)
+            _testingSourceId.value = null
+        }
+    }
+
+    fun setSourceEnabled(sourceId: String, enabled: Boolean) {
+        viewModelScope.launch {
+            contentRepo.setSourceEnabled(sourceId, enabled)
+        }
+    }
+
+    fun dismissSourceTestReport() {
+        _sourceTestReport.value = null
+    }
+
     fun dismissSyncMessage() {
         _lastSyncMessage.value = null
     }
 
     fun updateSearchQuery(query: String) {
         _searchQuery.value = query
+    }
+
+    fun commitSearchQuery(query: String) {
+        viewModelScope.launch { contentRepo.saveSearchQuery(query) }
+    }
+
+    fun deleteSearchHistoryItem(query: String) {
+        viewModelScope.launch { contentRepo.deleteSearchQuery(query) }
+    }
+
+    fun clearSearchHistory() {
+        viewModelScope.launch { contentRepo.clearSearchHistory() }
     }
 
     fun toggleArticleBookmark(article: ArticleEntity) {

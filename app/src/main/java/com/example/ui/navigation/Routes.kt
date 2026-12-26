@@ -18,6 +18,7 @@ object Routes {
     const val FAVORITES = "favorites"
     const val NOTIFICATIONS = "notifications"
     const val SETTINGS = "settings"
+    const val SOURCE_MANAGER = "source_manager"
 
     const val ARTICLE_DETAIL = "article_detail/{articleId}"
     const val DEAL_DETAIL = "deal_detail/{dealId}"

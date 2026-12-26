@@ -219,7 +219,7 @@ private fun BenchmarkCanvasChart(records: List<BenchmarkEntity>) {
                     size = Size(barW, maxH),
                     cornerRadius = CornerRadius(6f, 6f)
                 )
-                // Avg solid electric blue bar
+                // Avg solid neon magenta bar
                 drawRoundRect(
                     color = ElectricBlue,
                     topLeft = Offset(x, baseline - avgH),

@@ -17,6 +17,7 @@ import androidx.compose.material.icons.outlined.DeleteSweep
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.RssFeed
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -32,11 +33,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.model.UserPreferences
+import com.example.ui.components.CarlosBrandLogo
 import com.example.ui.components.CarlosCard
 import com.example.ui.components.FilterChipPill
 import com.example.ui.components.SecondaryActionButton
 import com.example.ui.components.SectionHeader
 import com.example.ui.components.SubScreenTopBar
+import com.example.ui.theme.CrownGoldBright
 import com.example.ui.theme.ElectricBlue
 import com.example.ui.theme.ElectricBlueBright
 
@@ -47,6 +50,7 @@ fun SettingsScreen(
     onSelectLanguage: (String) -> Unit,
     onToggleOledBlack: (Boolean) -> Unit,
     onOpenNotifications: () -> Unit,
+    onOpenSourceManager: () -> Unit,
     onClearCache: () -> Unit
 ) {
     val context = LocalContext.current
@@ -112,7 +116,15 @@ fun SettingsScreen(
                 }
             }
 
-            // Notifications shortcut
+            // Quick shortcuts
+            item {
+                SecondaryActionButton(
+                    text = stringResource(R.string.sources_title),
+                    icon = Icons.Outlined.RssFeed,
+                    onClick = onOpenSourceManager,
+                    modifier = Modifier.fillMaxWidth().testTag("settings_sources_button")
+                )
+            }
             item {
                 SecondaryActionButton(
                     text = stringResource(R.string.notif_title),
@@ -159,12 +171,19 @@ fun SettingsScreen(
 
             // About
             item {
-                CarlosCard {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Icon(Icons.Outlined.Info, contentDescription = null, tint = ElectricBlue)
-                        Text(stringResource(R.string.settings_about), style = MaterialTheme.typography.titleMedium)
+                CarlosCard(borderColor = ElectricBlue.copy(alpha = 0.45f)) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        CarlosBrandLogo(size = 48.dp, ringWidth = 1.5.dp)
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(stringResource(R.string.settings_about), style = MaterialTheme.typography.titleMedium)
+                            Text(
+                                stringResource(R.string.brand_tagline),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = CrownGoldBright
+                            )
+                        }
                     }
-                    Spacer(Modifier.height(6.dp))
+                    Spacer(Modifier.height(10.dp))
                     Text(stringResource(R.string.settings_about_desc), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Spacer(Modifier.height(8.dp))
                     Text(

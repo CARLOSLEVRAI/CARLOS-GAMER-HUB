@@ -96,4 +96,36 @@ class ExampleUnitTest {
         assertNotNull(HardwareCatalog.findById("gpu_rx_9070"))
         assertNotNull(HardwareCatalog.findById("gpu_arc_b570"))
     }
+
+    @Test
+    fun `url dedup strips tracking query params and trailing slash`() {
+        val clean = RssParser.normalizeUrlForDedup("https://example.org/story/?utm_source=rss&utm_medium=feed&fbclid=abc123&ref=home")
+        assertEquals("https://example.org/story", clean)
+        val withRealParam = RssParser.normalizeUrlForDedup("https://example.org/article?id=42&utm_campaign=launch")
+        assertEquals("https://example.org/article?id=42", withRealParam)
+    }
+
+    @Test
+    fun `date parser supports amd and intel two digit year formats`() {
+        val parsed = RssParser.parseDate("Tue, 08 Dec 26 16:05:00 -0500")
+        assertTrue("Expected positive timestamp for 2-digit year RSS date, got $parsed", parsed > 1_700_000_000_000L)
+    }
+
+    @Test
+    fun `feed sources keep blocked feeds disabled with honest status notes`() {
+        val all = com.example.data.remote.FeedSources.allSources
+        assertTrue("Expected at least 30 configured sources", all.size >= 30)
+        val xboxDirect = all.first { it.id == "xboxwire_direct" }
+        val videocardz = all.first { it.id == "videocardz" }
+        val guru3d = all.first { it.id == "guru3d" }
+        assertFalse(xboxDirect.defaultEnabled)
+        assertFalse(videocardz.defaultEnabled)
+        assertFalse(guru3d.defaultEnabled)
+        assertNotNull(xboxDirect.statusNote)
+        assertNotNull(videocardz.statusNote)
+        assertNotNull(guru3d.statusNote)
+        assertTrue(all.any { it.id == "nvidia_releases" && it.defaultEnabled })
+        assertTrue(all.any { it.id == "amd_news" && it.defaultEnabled })
+        assertTrue(all.any { it.id == "intel_news" && it.defaultEnabled })
+    }
 }

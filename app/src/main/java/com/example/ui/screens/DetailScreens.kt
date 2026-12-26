@@ -11,7 +11,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.filled.Bookmark
@@ -25,10 +28,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -36,6 +36,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.local.ArticleEntity
@@ -48,9 +49,11 @@ import com.example.ui.components.CarlosCard
 import com.example.ui.components.CrackStatusPill
 import com.example.ui.components.InfoNoticeBanner
 import com.example.ui.components.PrimaryActionButton
+import com.example.ui.components.SectionHeader
 import com.example.ui.components.StatusPill
 import com.example.ui.components.SubScreenTopBar
-import com.example.ui.theme.ElectricBlue
+import com.example.ui.theme.CrownGoldBright
+import com.example.ui.theme.CrownGoldSubtle
 import com.example.ui.theme.ElectricBlueBright
 import com.example.ui.theme.ElectricBlueSubtle
 import com.example.ui.theme.StatusDanger
@@ -64,8 +67,10 @@ import com.example.util.FormatUtils
 @Composable
 fun ArticleDetailScreen(
     article: ArticleEntity?,
+    relatedArticles: List<ArticleEntity> = emptyList(),
     onBack: () -> Unit,
-    onToggleBookmark: (ArticleEntity) -> Unit
+    onToggleBookmark: (ArticleEntity) -> Unit,
+    onOpenRelated: (ArticleEntity) -> Unit = {}
 ) {
     val context = LocalContext.current
     Column(
@@ -82,7 +87,7 @@ fun ArticleDetailScreen(
                         Icon(
                             imageVector = if (article.isBookmarked) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
                             contentDescription = stringResource(R.string.action_bookmark),
-                            tint = if (article.isBookmarked) ElectricBlue else MaterialTheme.colorScheme.onSurfaceVariant
+                            tint = if (article.isBookmarked) ElectricBlueBright else MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                     IconButton(onClick = {
@@ -103,6 +108,12 @@ fun ArticleDetailScreen(
             return
         }
 
+        val fallback = when (article.section) {
+            "hardware" -> R.drawable.vc_hw_gpu_neon
+            "crack_watch" -> R.drawable.vc_crack_watch_cyber
+            else -> R.drawable.vc_gaming_news_skyline
+        }
+
         LazyColumn(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
@@ -111,7 +122,7 @@ fun ArticleDetailScreen(
                 AsyncThumbnail(
                     imageUrl = article.imageUrl,
                     contentDescription = article.title,
-                    fallbackDrawable = if (article.section == "hardware") R.drawable.img_hardware_banner else R.drawable.img_hero_gaming,
+                    fallbackDrawable = fallback,
                     modifier = Modifier
                         .fillMaxWidth()
                         .aspectRatio(16f / 9f)
@@ -122,7 +133,11 @@ fun ArticleDetailScreen(
                     if (article.section == "crack_watch") {
                         CrackStatusPill(RssParser.inferCrackStatusFromHeadline(article.title, article.summary))
                     }
-                    StatusPill(article.sourceName, ElectricBlueBright, ElectricBlueSubtle)
+                    StatusPill(
+                        article.sourceName,
+                        if (article.section == "hardware") CrownGoldBright else ElectricBlueBright,
+                        if (article.section == "hardware") CrownGoldSubtle else ElectricBlueSubtle
+                    )
                     if (article.publishedLabel.isNotBlank()) {
                         Text(article.publishedLabel, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
@@ -152,6 +167,44 @@ fun ArticleDetailScreen(
                     modifier = Modifier.fillMaxWidth()
                 )
             }
+            if (relatedArticles.isNotEmpty()) {
+                item {
+                    Spacer(Modifier.height(4.dp))
+                    SectionHeader(
+                        title = stringResource(R.string.article_related),
+                        modifier = Modifier.padding(horizontal = 0.dp)
+                    )
+                }
+                item {
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        items(relatedArticles.take(6), key = { it.id }) { rel ->
+                            CarlosCard(
+                                modifier = Modifier.width(216.dp),
+                                onClick = { onOpenRelated(rel) },
+                                contentPadding = PaddingValues(10.dp)
+                            ) {
+                                AsyncThumbnail(
+                                    imageUrl = rel.imageUrl,
+                                    contentDescription = rel.title,
+                                    fallbackDrawable = fallback,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .aspectRatio(16f / 9f),
+                                    cornerRadius = 8.dp
+                                )
+                                Spacer(Modifier.height(6.dp))
+                                Text(rel.sourceName, style = MaterialTheme.typography.labelSmall, color = ElectricBlueBright, maxLines = 1)
+                                Text(
+                                    text = rel.title,
+                                    style = MaterialTheme.typography.titleSmall,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }
@@ -177,8 +230,13 @@ fun DealDetailScreen(
                         Icon(
                             imageVector = if (deal.isBookmarked) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
                             contentDescription = stringResource(R.string.action_bookmark),
-                            tint = if (deal.isBookmarked) ElectricBlue else MaterialTheme.colorScheme.onSurfaceVariant
+                            tint = if (deal.isBookmarked) ElectricBlueBright else MaterialTheme.colorScheme.onSurfaceVariant
                         )
+                    }
+                    IconButton(onClick = {
+                        FormatUtils.shareText(context, deal.title, "${deal.title}\n${deal.platform}\n${deal.storeUrl}")
+                    }) {
+                        Icon(Icons.Outlined.Share, contentDescription = stringResource(R.string.action_share))
                     }
                 }
             }
@@ -200,6 +258,7 @@ fun DealDetailScreen(
                 AsyncThumbnail(
                     imageUrl = deal.imageUrl,
                     contentDescription = deal.title,
+                    fallbackDrawable = R.drawable.vc_deals_neon_gear,
                     modifier = Modifier
                         .fillMaxWidth()
                         .aspectRatio(16f / 9f)
@@ -241,7 +300,7 @@ fun DealDetailScreen(
                         text = if (!deal.endDateLabel.isNullOrBlank()) "${stringResource(R.string.deal_end_date)}: ${deal.endDateLabel}"
                         else stringResource(R.string.deal_no_expiry),
                         style = MaterialTheme.typography.bodySmall,
-                        color = if (!deal.endDateLabel.isNullOrBlank()) StatusWarning else MaterialTheme.colorScheme.onSurfaceVariant
+                        color = if (!deal.endDateLabel.isNullOrBlank()) CrownGoldBright else MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Spacer(Modifier.height(4.dp))
                     Text(
@@ -276,9 +335,9 @@ fun GameDetailScreen(
     onFetchFullDetails: (String, (GameEntity?) -> Unit) -> Unit
 ) {
     val context = LocalContext.current
-    var detailed by remember(game?.id) { mutableStateOf(game) }
+    var detailed by androidx.compose.runtime.remember(game?.id) { androidx.compose.runtime.mutableStateOf(game) }
 
-    LaunchedEffect(game?.id) {
+    androidx.compose.runtime.LaunchedEffect(game?.id) {
         if (game != null) {
             onFetchFullDetails(game.id) { loaded ->
                 if (loaded != null) detailed = loaded
@@ -317,6 +376,7 @@ fun GameDetailScreen(
                 AsyncThumbnail(
                     imageUrl = g.thumbnailUrl,
                     contentDescription = g.title,
+                    fallbackDrawable = R.drawable.vc_game_library_arcade,
                     modifier = Modifier
                         .fillMaxWidth()
                         .aspectRatio(16f / 9f)

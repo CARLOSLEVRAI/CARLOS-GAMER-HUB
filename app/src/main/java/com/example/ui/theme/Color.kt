@@ -2,47 +2,69 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Core Obsidian Black & Royal Midnight Surfaces (Matched to CARLOS GAMER HUB Crown Logo)
-val ObsidianBlack = Color(0xFF010205)
-val VoidBlack = Color(0xFF000000)
-val CharcoalSurface = Color(0xFF060D1C)
-val CharcoalElevated = Color(0xFF0C172C)
-val CharcoalCardHigh = Color(0xFF12223F)
-val CharcoalStroke = Color(0xFF1C355E)
-val CharcoalDivider = Color(0xFF132544)
+// Official CARLOS 4 QUALITY — GTA VI Vice City Brand Palette
+val MidnightBlack = Color(0xFF08050D)
+val DeepBlack = Color(0xFF100817)
+val DarkPurple = Color(0xFF1B0D2B)
+val NeonMagenta = Color(0xFFFF00C8)
+val ElectricPurple = Color(0xFF8500FF)
+val DeepViolet = Color(0xFF4B168F)
+val SunsetPink = Color(0xFFFF4F9A)
+val SunsetOrange = Color(0xFFFF914D)
+val SoftWhite = Color(0xFFF8F3FF)
+val MutedLavender = Color(0xFFBBA8D5)
 
-// Royal Electric Blue & Lightning Cyan (Primary Energy Ring)
-val ElectricBlue = Color(0xFF0088FF)
-val ElectricBlueBright = Color(0xFF00C8FF)
-val ElectricBlueDeep = Color(0xFF0052CC)
-val ElectricBlueGlow = Color(0x380088FF)
-val ElectricBlueSubtle = Color(0x1E0088FF)
-val CyanAccent = Color(0xFF38DCFF)
+// Supporting Luxury Surface & Glass Tokens (Derived Strictly from Vice City Palette)
+val VoidBlack = Color(0xFF050208)
+val DarkPurpleElevated = Color(0xFF26123D)
+val DarkPurpleDivider = Color(0xFF2E124E)
+val GlassPurple = Color(0xCC1B0D2B)
+val GlassMidnight = Color(0xD908050D)
+val NeonMagentaGlow = Color(0x40FF00C8)
+val NeonMagentaSubtle = Color(0x24FF00C8)
+val ElectricPurpleSubtle = Color(0x268500FF)
+val SunsetPinkSubtle = Color(0x24FF4F9A)
+val SunsetOrangeSubtle = Color(0x26FF914D)
+val LavenderTertiary = Color(0xFF8A72A8)
+val TextOnNeon = Color(0xFF0D0214)
 
-// Regal Crown Gold (Matched to the Golden Crown atop the Silver C)
-val CrownGold = Color(0xFFF5B82E)
-val CrownGoldBright = Color(0xFFFFD666)
-val CrownGoldSubtle = Color(0x24F5B82E)
+// Semantic Status Colors (Harmonized with Dark Purple & Magenta Canvas)
+val StatusSuccess = Color(0xFF2EE69B)      // DRM-free / Compatible / Good FPS
+val StatusSuccessContainer = Color(0x242EE69B)
+val StatusWarning = SunsetOrange           // Unconfirmed / Tight / Limited offer
+val StatusWarningContainer = SunsetOrangeSubtle
+val StatusDanger = Color(0xFFFF386C)       // Cracked / Incompatible / Severe bottleneck
+val StatusDangerContainer = Color(0x26FF386C)
+val StatusInfo = ElectricPurple            // Not cracked / Info
+val StatusInfoContainer = ElectricPurpleSubtle
+val StatusNeutral = MutedLavender          // Unknown
+val StatusNeutralContainer = Color(0x22BBA8D5)
 
-// Metallic Silver-White Text Hierarchy (Matched to CARLOS Wordmark)
-val TextPrimary = Color(0xFFF2F7FF)
-val TextSecondary = Color(0xFF9CB4D1)
-val TextTertiary = Color(0xFF637B9B)
-val TextOnElectric = Color(0xFF010814)
+// Backwards-Compatible Semantic Role Aliases (ZERO Blue — Mapped Strictly to Vice City Palette)
+val ObsidianBlack = MidnightBlack
+val CharcoalSurface = DeepBlack
+val CharcoalElevated = DarkPurple
+val CharcoalCardHigh = DarkPurpleElevated
+val CharcoalStroke = DeepViolet
+val CharcoalDivider = DarkPurpleDivider
 
-// Semantic Status Colors
-val StatusSuccess = Color(0xFF22C55E)      // DRM-free / Compatible / Good FPS
-val StatusSuccessContainer = Color(0x2222C55E)
-val StatusWarning = Color(0xFFF5B82E)      // Crown Gold — Unconfirmed / Tight / Limited offer
-val StatusWarningContainer = Color(0x24F5B82E)
-val StatusDanger = Color(0xFFEF4444)       // Cracked / Incompatible / Severe bottleneck
-val StatusDangerContainer = Color(0x22EF4444)
-val StatusInfo = Color(0xFF38DCFF)         // Lightning Cyan — Not cracked / Info
-val StatusInfoContainer = Color(0x2238DCFF)
-val StatusNeutral = Color(0xFF9CB4D1)      // Metallic Silver — Unknown
-val StatusNeutralContainer = Color(0x229CB4D1)
+val ElectricBlue = NeonMagenta
+val ElectricBlueBright = SunsetPink
+val ElectricBlueDeep = ElectricPurple
+val ElectricBlueGlow = NeonMagentaGlow
+val ElectricBlueSubtle = NeonMagentaSubtle
+val CyanAccent = ElectricPurple
 
-// Alternate Deep Cobalt Slate (non-OLED dark option in Settings)
-val SlateBackground = Color(0xFF060E1F)
-val SlateSurface = Color(0xFF0D1930)
-val SlateElevated = Color(0xFF142544)
+val CrownGold = SunsetOrange
+val CrownGoldBright = SunsetPink
+val CrownGoldSubtle = SunsetOrangeSubtle
+
+val TextPrimary = SoftWhite
+val TextSecondary = MutedLavender
+val TextTertiary = LavenderTertiary
+val TextOnElectric = TextOnNeon
+
+// Alternate Deep Violet Surface Option (non-OLED toggle in Settings)
+val SlateBackground = DeepBlack
+val SlateSurface = DarkPurple
+val SlateElevated = DarkPurpleElevated

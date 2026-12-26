@@ -153,3 +153,60 @@ interface RecentlyViewedDao {
     @Query("DELETE FROM recently_viewed")
     suspend fun clearAll()
 }
+
+@Dao
+interface NewsSourceDao {
+    @Query("SELECT * FROM news_sources ORDER BY section ASC, isEnabled DESC, name ASC")
+    fun observeAll(): Flow<List<NewsSourceEntity>>
+
+    @Query("SELECT * FROM news_sources")
+    suspend fun getAllOnce(): List<NewsSourceEntity>
+
+    @Query("SELECT * FROM news_sources WHERE id = :id LIMIT 1")
+    suspend fun getById(id: String): NewsSourceEntity?
+
+    @Query("SELECT * FROM news_sources WHERE section = :section AND isEnabled = 1")
+    suspend fun getEnabledBySection(section: String): List<NewsSourceEntity>
+
+    @Query("SELECT * FROM news_sources WHERE lastStatus = 'error' AND isEnabled = 1")
+    suspend fun getFailedEnabled(): List<NewsSourceEntity>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertIgnore(items: List<NewsSourceEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(item: NewsSourceEntity)
+
+    @Query("UPDATE news_sources SET isEnabled = :enabled, lastStatus = CASE WHEN :enabled = 0 THEN 'disabled' ELSE 'pending' END WHERE id = :id")
+    suspend fun setEnabled(id: String, enabled: Boolean)
+
+    @Query(
+        "UPDATE news_sources SET lastStatus = :status, lastError = :error, feedFormat = :format, " +
+            "lastAttemptAt = :attemptAt, lastSuccessAt = CASE WHEN :status = 'ok' THEN :attemptAt ELSE lastSuccessAt END, " +
+            "articleCount = :articleCount, latencyMs = :latencyMs WHERE id = :id"
+    )
+    suspend fun updateFetchResult(
+        id: String,
+        status: String,
+        error: String?,
+        format: String,
+        attemptAt: Long,
+        articleCount: Int,
+        latencyMs: Long
+    )
+}
+
+@Dao
+interface SearchHistoryDao {
+    @Query("SELECT * FROM search_history ORDER BY searchedAt DESC LIMIT 12")
+    fun observeRecent(): Flow<List<SearchHistoryEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(entry: SearchHistoryEntity)
+
+    @Query("DELETE FROM search_history WHERE query = :query")
+    suspend fun delete(query: String)
+
+    @Query("DELETE FROM search_history")
+    suspend fun clearAll()
+}
