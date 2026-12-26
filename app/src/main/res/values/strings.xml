@@ -1,0 +1,323 @@
+<resources>
+    <string name="app_name">Carlos Gamer Hub</string>
+    <string name="brand_wordmark">CARLOS GAMER HUB</string>
+    <string name="brand_tagline">PLAY SMARTER. TUNE BETTER.</string>
+    <string name="app_version_value">1.0.0</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_news">News</string>
+    <string name="nav_fps_lab">FPS Lab</string>
+    <string name="nav_pc_builder">PC Builder</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Common Actions & States -->
+    <string name="action_retry">Retry</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_see_all">See All</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_add">Add</string>
+    <string name="action_compare">Compare</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_share">Share</string>
+    <string name="action_bookmark">Bookmark</string>
+    <string name="action_bookmarked">Saved</string>
+    <string name="action_favorite">Favorite</string>
+    <string name="action_back">Back</string>
+    <string name="action_close">Close</string>
+    <string name="action_search">Search</string>
+    <string name="action_apply">Apply</string>
+    <string name="action_open_original">Read Original Article</string>
+    <string name="action_open_store">Open Official Store</string>
+    <string name="action_send_to_fps_lab">Send to FPS Lab</string>
+    <string name="label_offline_banner">Offline Mode — Showing saved &amp; cached content</string>
+    <string name="label_last_updated">Last updated: %1$s</string>
+    <string name="label_not_synced_yet">Not synced yet — connect to fetch live data</string>
+    <string name="label_loading">Loading live feeds…</string>
+    <string name="label_unavailable">Unavailable</string>
+    <string name="label_unknown">Unknown</string>
+    <string name="label_source">Source</string>
+    <string name="label_published">Published</string>
+    <string name="label_free">FREE</string>
+    <string name="label_sync_partial">Updated %1$d sources (%2$s unavailable)</string>
+    <string name="label_sync_success">Live feeds updated</string>
+    <string name="label_sync_failed">Unable to reach feeds. Showing cached data.</string>
+    <string name="empty_generic_title">Nothing here yet</string>
+    <string name="empty_feeds_desc">Pull live articles from public gaming feeds when online.</string>
+
+    <!-- Home Dashboard -->
+    <string name="home_greeting">Welcome back, Commander</string>
+    <string name="home_search_hint">Search news, games, DRM, hardware, deals…</string>
+    <string name="home_featured_news">Featured Gaming News</string>
+    <string name="home_trending_games">Trending Free-to-Play Games</string>
+    <string name="home_hardware_news">Latest Hardware News</string>
+    <string name="home_deals">Free Games &amp; Deals</string>
+    <string name="home_crack_watch">CRACK WATCH Reports</string>
+    <string name="home_quick_tools">Performance Command Tools</string>
+    <string name="home_quick_fps_sub">Analytical estimator &amp; bottleneck check</string>
+    <string name="home_quick_builder_sub">Socket, RAM &amp; wattage validator</string>
+    <string name="home_recently_viewed">Recently Viewed</string>
+    <string name="home_saved_favorites">Saved Favorites</string>
+    <string name="home_hub_shortcuts">Explore Modules</string>
+
+    <!-- Categories -->
+    <string name="cat_all">All</string>
+    <string name="cat_trending">Trending</string>
+    <string name="cat_pc">PC</string>
+    <string name="cat_playstation">PlayStation</string>
+    <string name="cat_xbox">Xbox</string>
+    <string name="cat_nintendo">Nintendo</string>
+    <string name="cat_steam">Steam</string>
+    <string name="cat_epic">Epic Games</string>
+    <string name="cat_industry">Industry</string>
+    <string name="cat_nvidia">NVIDIA</string>
+    <string name="cat_amd">AMD</string>
+    <string name="cat_intel">Intel</string>
+    <string name="cat_gpu">GPUs</string>
+    <string name="cat_cpu">CPUs</string>
+    <string name="cat_motherboard">Motherboards</string>
+    <string name="cat_storage">RAM &amp; SSDs</string>
+    <string name="cat_laptops">Laptops</string>
+    <string name="cat_monitors">Monitors</string>
+    <string name="cat_drivers">Drivers</string>
+    <string name="cat_drm">DRM</string>
+    <string name="cat_denuvo">Denuvo</string>
+    <string name="cat_preservation">Preservation</string>
+    <string name="cat_anti_piracy">Anti-Piracy</string>
+
+    <!-- Gaming News -->
+    <string name="news_title">Gaming News</string>
+    <string name="news_subtitle">Real-time public RSS journalism with original publisher attribution</string>
+    <string name="news_search_hint">Filter headlines or sources…</string>
+    <string name="news_empty_title">No cached news yet</string>
+    <string name="news_empty_desc">Tap Refresh to pull live headlines from IGN, PC Gamer, Eurogamer, PlayStation Blog, Xbox Wire, and Nintendo Life.</string>
+    <string name="article_summary_label">Summary</string>
+    <string name="article_attribution_note">Headline and summary retrieved from the original publisher RSS feed. Tap below to read the full story at the source.</string>
+
+    <!-- Crack Watch -->
+    <string name="crack_title">CRACK WATCH</string>
+    <string name="crack_subtitle">Public DRM, Denuvo, anti-piracy &amp; preservation reporting</string>
+    <string name="crack_policy_banner">News &amp; public reporting only. Carlos Gamer Hub never hosts pirated downloads, torrents, or DRM bypass instructions.</string>
+    <string name="crack_search_hint">Search games, Denuvo, DRM reports…</string>
+    <string name="crack_status_cracked">Cracked</string>
+    <string name="crack_status_not_cracked">Not cracked</string>
+    <string name="crack_status_unconfirmed">Unconfirmed</string>
+    <string name="crack_status_drm_free">DRM-free</string>
+    <string name="crack_status_unknown">Unknown</string>
+    <string name="crack_status_note">Status badges reflect only statements explicitly reported by the linked public source. When unverified, status is shown as Unknown.</string>
+    <string name="crack_empty_title">No DRM reports cached</string>
+    <string name="crack_empty_desc">Tap Refresh to scan public journalism feeds for DRM, Denuvo, anti-piracy, and preservation reporting.</string>
+
+    <!-- Hardware News -->
+    <string name="hardware_title">Hardware News</string>
+    <string name="hardware_subtitle">GPUs, CPUs, drivers, monitors, motherboards &amp; PC silicon</string>
+    <string name="hardware_empty_title">No hardware articles cached</string>
+    <string name="hardware_empty_desc">Tap Refresh to pull live stories from Tom\'s Hardware, TechPowerUp, VideoCardz, and Guru3D.</string>
+
+    <!-- Free Games & Deals -->
+    <string name="deals_title">Free Games &amp; Deals</string>
+    <string name="deals_subtitle">Verified giveaways, Steam discounts &amp; permanent free-to-play titles</string>
+    <string name="deals_tab_all">All</string>
+    <string name="deals_tab_giveaways">Giveaways</string>
+    <string name="deals_tab_discounts">Discounts</string>
+    <string name="deals_tab_f2p">Free-to-Play</string>
+    <string name="deal_badge_giveaway">Limited Giveaway</string>
+    <string name="deal_badge_f2p">Permanent Free</string>
+    <string name="deal_badge_discount">Verified Discount</string>
+    <string name="deal_original_price">Original</string>
+    <string name="deal_sale_price">Sale Price</string>
+    <string name="deal_end_date">Ends</string>
+    <string name="deal_no_expiry">Expiration not reported by source</string>
+    <string name="deal_empty_title">No deals loaded yet</string>
+    <string name="deal_empty_desc">Tap Refresh to load verified deals from GamerPower, CheapShark, and FreeToGame.</string>
+
+    <!-- Game Library -->
+    <string name="library_title">Game Library</string>
+    <string name="library_subtitle">PC discovery database powered by FreeToGame public API</string>
+    <string name="library_search_hint">Search titles, genres, studios…</string>
+    <string name="library_favorites_only">Favorites</string>
+    <string name="library_min_reqs">Minimum PC Requirements</string>
+    <string name="library_rec_reqs">Recommended PC Requirements</string>
+    <string name="library_rec_unavailable">Recommended specs are not provided by the FreeToGame API and are marked unavailable.</string>
+    <string name="library_opt_guide">General Optimization Tips</string>
+    <string name="library_opt_tips">1. Update GPU drivers to the latest WHQL release.\n2. Tune Shadows, Volumetric Fog, and Ray Tracing first for the largest FPS gain.\n3. Enable DLSS/FSR Quality before lowering texture resolution when VRAM allows.</string>
+    <string name="library_developer">Developer</string>
+    <string name="library_publisher">Publisher</string>
+    <string name="library_release_date">Release Date</string>
+    <string name="library_genre">Genre</string>
+    <string name="library_platform">Platform</string>
+    <string name="library_empty_title">No games cached yet</string>
+    <string name="library_empty_desc">Tap Refresh to download the public FreeToGame PC library.</string>
+
+    <!-- FPS Lab -->
+    <string name="fps_title">FPS Lab</string>
+    <string name="fps_subtitle">Analytical PC performance estimator &amp; config comparison</string>
+    <string name="fps_disclaimer">ESTIMATE ONLY — Values are generated by an analytical model from published GPU/CPU tier specs. They are NOT measured real-world game benchmarks. Actual FPS varies by game engine, drivers, thermals, and scene.</string>
+    <string name="fps_config_a">Config A</string>
+    <string name="fps_config_b">Config B</string>
+    <string name="fps_compare_mode">Compare Two Configs</string>
+    <string name="fps_load_setup">Load My Setup</string>
+    <string name="fps_select_cpu">Processor (CPU)</string>
+    <string name="fps_select_gpu">Graphics Card (GPU)</string>
+    <string name="fps_select_ram">RAM Capacity</string>
+    <string name="fps_select_res">Resolution</string>
+    <string name="fps_select_preset">Graphics Quality</string>
+    <string name="fps_select_upscaling">Upscaling</string>
+    <string name="preset_low">Low</string>
+    <string name="preset_medium">Medium</string>
+    <string name="preset_high">High</string>
+    <string name="preset_ultra">Ultra</string>
+    <string name="fps_est_avg">Estimated Avg FPS</string>
+    <string name="fps_est_range">Estimated Range</string>
+    <string name="fps_bottleneck_label">Bottleneck Analysis</string>
+    <string name="fps_bottleneck_balanced">Well Balanced</string>
+    <string name="fps_bottleneck_cpu">CPU-Limited (~%1$d%%)</string>
+    <string name="fps_bottleneck_gpu">GPU-Limited (~%1$d%%)</string>
+    <string name="fps_bottleneck_ram">RAM-Limited (&lt;12 GB)</string>
+    <string name="fps_bottleneck_missing">Select CPU &amp; GPU</string>
+    <string name="fps_vram_label">VRAM Consideration</string>
+    <string name="fps_vram_ok">%1$d GB available vs ~%2$d GB typical target (Comfortable)</string>
+    <string name="fps_vram_tight">%1$d GB available vs ~%2$d GB typical target (Tight)</string>
+    <string name="fps_vram_exceeded">%1$d GB available vs ~%2$d GB typical target (May stutter/overflow)</string>
+    <string name="fps_vram_unknown">VRAM specification unavailable</string>
+
+    <!-- PC Builder -->
+    <string name="builder_title">PC Builder</string>
+    <string name="builder_subtitle">Published spec compatibility, wattage check &amp; saved rigs</string>
+    <string name="builder_part_cpu">CPU</string>
+    <string name="builder_part_gpu">GPU</string>
+    <string name="builder_part_mb">Motherboard</string>
+    <string name="builder_part_ram">RAM</string>
+    <string name="builder_part_storage">Storage</string>
+    <string name="builder_part_psu">Power Supply</string>
+    <string name="builder_part_case">PC Case</string>
+    <string name="builder_part_cooler">Cooling</string>
+    <string name="builder_tap_select">Tap to select component</string>
+    <string name="builder_est_draw">Est. System Draw</string>
+    <string name="builder_rec_psu">Recommended PSU</string>
+    <string name="builder_status_ok">Compatible</string>
+    <string name="builder_status_error">Compatibility Issue</string>
+    <string name="builder_save_build">Save Build</string>
+    <string name="builder_build_name_hint">Build name (e.g., 1440p OLED Rig)</string>
+    <string name="builder_saved_builds">Saved PC Builds</string>
+    <string name="builder_compare_builds">Compare Builds</string>
+    <string name="builder_no_saved">No saved builds yet. Select parts and save your configuration.</string>
+    <string name="builder_upgrade_title">Upgrade Suggestion</string>
+    <string name="builder_spec_note">Uses published manufacturer TDP, socket, RAM type, and form factor specs. Specs not listed are marked unavailable.</string>
+    <string name="issue_cpu_mb_socket">Socket mismatch between CPU and Motherboard</string>
+    <string name="issue_cpu_mb_ok">CPU &amp; Motherboard sockets match</string>
+    <string name="issue_ram_mb_type">RAM type (DDR4/DDR5) does not match Motherboard</string>
+    <string name="issue_ram_mb_ok">RAM type matches Motherboard</string>
+    <string name="issue_ram_cpu_type">RAM generation unsupported by CPU memory controller</string>
+    <string name="issue_case_mb_ff">Motherboard form factor does not fit selected Case</string>
+    <string name="issue_case_mb_ok">Motherboard fits selected Case</string>
+    <string name="issue_cooler_socket">Cooler does not list support for CPU socket</string>
+    <string name="issue_cooler_tdp">CPU TDP exceeds cooler rating — consider stronger cooling</string>
+    <string name="issue_psu_insufficient">Selected PSU wattage is below estimated system draw</string>
+    <string name="issue_psu_tight">PSU meets base draw but is below recommended headroom</string>
+    <string name="issue_psu_ok">PSU wattage provides healthy headroom</string>
+    <string name="upgrade_cpu_hint">Consider pairing this GPU with a stronger CPU to reduce CPU limits at 1080p/1440p.</string>
+    <string name="upgrade_gpu_hint">Your CPU has headroom for a higher-tier GPU if you target higher resolutions.</string>
+    <string name="upgrade_ram_hint">Upgrading to 16 GB or 32 GB RAM helps avoid stuttering in modern titles.</string>
+    <string name="upgrade_psu_hint">Consider stepping up your PSU wattage to meet the 35% transient headroom recommendation.</string>
+
+    <!-- Benchmark Hub -->
+    <string name="bench_title">Benchmark Hub</string>
+    <string name="bench_subtitle">Your personal, manually recorded FPS history &amp; charts</string>
+    <string name="bench_disclaimer">Only your own real recorded entries are displayed. No synthetic benchmark data is fabricated.</string>
+    <string name="bench_add_record">Log Benchmark</string>
+    <string name="bench_field_game">Game Name</string>
+    <string name="bench_field_avg">Average FPS</string>
+    <string name="bench_field_min">Minimum FPS</string>
+    <string name="bench_field_max">Maximum FPS</string>
+    <string name="bench_field_cpu">CPU</string>
+    <string name="bench_field_gpu">GPU</string>
+    <string name="bench_field_notes">Notes (optional)</string>
+    <string name="bench_chart_title">Recorded FPS Comparison</string>
+    <string name="bench_empty_title">No benchmark records yet</string>
+    <string name="bench_empty_desc">Tap Log Benchmark to record your real FPS runs and visualize hardware upgrades over time.</string>
+
+    <!-- My Setup -->
+    <string name="setup_title">My Setup</string>
+    <string name="setup_subtitle">Personal PC hardware profiles &amp; upgrade log</string>
+    <string name="setup_add_profile">Add PC Profile</string>
+    <string name="setup_active_badge">Active Rig</string>
+    <string name="setup_set_active">Set Active</string>
+    <string name="setup_profile_name">Profile Name</string>
+    <string name="setup_storage">Storage</string>
+    <string name="setup_monitor">Monitor</string>
+    <string name="setup_os">Operating System</string>
+    <string name="setup_motherboard">Motherboard</string>
+    <string name="setup_upgrade_history">Upgrade History</string>
+    <string name="setup_add_upgrade">Log Upgrade</string>
+    <string name="setup_prev_part">Previous Component</string>
+    <string name="setup_new_part">New Component</string>
+    <string name="setup_empty_title">No PC profile saved</string>
+    <string name="setup_empty_desc">Save your personal rig specifications locally to track upgrades and send straight to FPS Lab.</string>
+
+    <!-- Global Search & Favorites -->
+    <string name="search_title">Global Search</string>
+    <string name="search_hint">Search news, hardware, Crack Watch, games, deals…</string>
+    <string name="search_empty_prompt">Type a keyword to search across all cached gaming modules.</string>
+    <string name="search_no_results">No matching results found for \"%1$s\".</string>
+    <string name="favorites_title">Saved &amp; Favorites</string>
+    <string name="favorites_articles">Saved Articles</string>
+    <string name="favorites_games">Favorite Games</string>
+    <string name="favorites_builds">Saved Builds</string>
+    <string name="favorites_recent">Recently Viewed</string>
+    <string name="favorites_empty">Nothing saved yet. Bookmark articles, favorite games, or save a PC build to keep it offline.</string>
+
+    <!-- Profile Hub -->
+    <string name="profile_title">Command Center</string>
+    <string name="profile_subtitle">Your rigs, saved intel, benchmarks &amp; preferences</string>
+    <string name="profile_saved_count">%1$d Saved</string>
+    <string name="profile_builds_count">%1$d Builds</string>
+    <string name="profile_benchmarks_count">%1$d Runs</string>
+    <string name="profile_section_personal">Personal Tools</string>
+    <string name="profile_section_modules">All Modules</string>
+    <string name="profile_section_system">Preferences</string>
+
+    <!-- Notifications -->
+    <string name="notif_title">Notifications</string>
+    <string name="notif_subtitle">Choose which alerts you care about</string>
+    <string name="notif_permission_needed">Notification permission is required on Android 13+ to deliver alerts.</string>
+    <string name="notif_grant_button">Enable Permission</string>
+    <string name="notif_gaming_title">Important Gaming News</string>
+    <string name="notif_gaming_desc">Major releases, industry announcements, and platform updates</string>
+    <string name="notif_hardware_title">Hardware Announcements</string>
+    <string name="notif_hardware_desc">GPU/CPU launches, driver releases, and tech reviews</string>
+    <string name="notif_free_title">Free Game Giveaways</string>
+    <string name="notif_free_desc">Limited-time Epic Games, Steam, and GOG free offers</string>
+    <string name="notif_deals_title">Deal Alerts</string>
+    <string name="notif_deals_desc">Verified PC store discounts and price drops</string>
+    <string name="notif_crack_title">Crack Watch Reporting</string>
+    <string name="notif_crack_desc">DRM, Denuvo, and preservation reporting updates</string>
+    <string name="notif_send_test">Send Test Alert</string>
+    <string name="notif_test_sent">Test notification sent</string>
+    <string name="notif_test_body">Alerts are configured and ready for CARLOS GAMER HUB.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_lang_en">English (LTR)</string>
+    <string name="settings_lang_ar">العربية (RTL)</string>
+    <string name="settings_theme">Display Theme</string>
+    <string name="settings_oled_black">Pure OLED Black</string>
+    <string name="settings_oled_desc">Deep #05070B obsidian canvas for maximum contrast</string>
+    <string name="settings_data">Data Management</string>
+    <string name="settings_clear_cache">Clear Cached Content</string>
+    <string name="settings_clear_cache_desc">Removes cached feeds while keeping bookmarks, favorites, builds, setups &amp; benchmarks</string>
+    <string name="settings_cache_cleared">Cache cleared. Saved items preserved.</string>
+    <string name="settings_offline_info">Offline Functionality</string>
+    <string name="settings_offline_desc">Bookmarks, favorite games, PC builds, My Setup, manual benchmarks, and cached feeds remain available offline.</string>
+    <string name="settings_about">About CARLOS GAMER HUB</string>
+    <string name="settings_about_desc">CARLOS GAMER HUB is a native bilingual gaming technology hub combining legitimate public RSS journalism, Crack Watch DRM reporting, free game deals, analytical FPS estimation, PC compatibility tools, and local benchmark tracking.</string>
+    <string name="settings_privacy">Privacy Policy</string>
+    <string name="settings_privacy_desc">All personal data (saved rigs, builds, benchmarks, bookmarks, and preferences) is stored locally on your device using Room and DataStore. No accounts, tracking SDKs, or personal telemetry uploads are used. External links open directly in your browser.</string>
+    <string name="settings_oss">Open-Source Acknowledgements</string>
+    <string name="settings_oss_desc">Built with Kotlin, Jetpack Compose, Material 3, Navigation Compose, Room, DataStore, Retrofit, OkHttp, Moshi, and Coil.\n\nPublic Data Providers: IGN, PC Gamer, Eurogamer, PlayStation Blog, Xbox Wire, Nintendo Life, Kotaku, Tom\'s Hardware, TechPowerUp, VideoCardz, Guru3D, TorrentFreak, GamerPower API, CheapShark API, and FreeToGame API.</string>
+    <string name="settings_version">App Version</string>
+</resources>

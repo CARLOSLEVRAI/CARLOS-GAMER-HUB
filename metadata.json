@@ -1,0 +1,6 @@
+{
+  "name": "Carlos Gamer Hub",
+  "description": "Bilingual (English & Arabic) gaming news, Crack Watch DRM reporting, hardware news, free game deals, FPS estimator, PC builder, game library, and benchmark tracker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

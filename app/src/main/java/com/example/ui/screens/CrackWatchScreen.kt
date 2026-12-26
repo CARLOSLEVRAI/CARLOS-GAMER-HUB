@@ -1,0 +1,192 @@
+package com.example.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.example.R
+import com.example.data.local.ArticleEntity
+import com.example.data.remote.RssParser
+import com.example.ui.components.CrackStatusPill
+import com.example.ui.components.EmptyStateView
+import com.example.ui.components.FilterChipPill
+import com.example.ui.components.InfoNoticeBanner
+import com.example.ui.components.ShimmerPulseCard
+import com.example.ui.components.SubScreenTopBar
+import com.example.ui.theme.ElectricBlue
+import com.example.ui.theme.StatusDanger
+import com.example.ui.theme.StatusDangerContainer
+import com.example.util.FormatUtils
+
+@Composable
+fun CrackWatchScreen(
+    articles: List<ArticleEntity>,
+    isRefreshing: Boolean,
+    onBack: () -> Unit,
+    onRefresh: () -> Unit,
+    onArticleClick: (ArticleEntity) -> Unit,
+    onToggleBookmark: (ArticleEntity) -> Unit
+) {
+    val context = LocalContext.current
+    var query by remember { mutableStateOf("") }
+    var selectedFilter by remember { mutableStateOf("all") }
+
+    val filters = listOf(
+        "all" to R.string.cat_all,
+        "cracked" to R.string.crack_status_cracked,
+        "not_cracked" to R.string.crack_status_not_cracked,
+        "unconfirmed" to R.string.crack_status_unconfirmed,
+        "drm_free" to R.string.crack_status_drm_free,
+        "unknown" to R.string.crack_status_unknown,
+        "denuvo" to R.string.cat_denuvo,
+        "preservation" to R.string.cat_preservation
+    )
+
+    val filtered = remember(articles, query, selectedFilter) {
+        val q = query.trim().lowercase()
+        articles.filter { a ->
+            val inferred = RssParser.inferCrackStatusFromHeadline(a.title, a.summary).value
+            val matchFilter = selectedFilter == "all" || inferred == selectedFilter || a.category == selectedFilter
+            val matchQ = q.isBlank() ||
+                a.title.lowercase().contains(q) ||
+                a.summary.lowercase().contains(q) ||
+                a.sourceName.lowercase().contains(q)
+            matchFilter && matchQ
+        }
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+    ) {
+        SubScreenTopBar(
+            title = stringResource(R.string.crack_title),
+            subtitle = stringResource(R.string.crack_subtitle),
+            onBack = onBack,
+            actions = {
+                IconButton(
+                    onClick = onRefresh,
+                    modifier = Modifier.testTag("crack_refresh_button")
+                ) {
+                    if (isRefreshing) {
+                        CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp, color = ElectricBlue)
+                    } else {
+                        Icon(Icons.Outlined.Refresh, contentDescription = stringResource(R.string.action_refresh), tint = ElectricBlue)
+                    }
+                }
+            }
+        )
+
+        InfoNoticeBanner(
+            text = stringResource(R.string.crack_policy_banner),
+            accent = StatusDanger,
+            background = StatusDangerContainer,
+            icon = Icons.Outlined.Shield,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+        )
+
+        Text(
+            text = stringResource(R.string.crack_status_note),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+        )
+
+        OutlinedTextField(
+            value = query,
+            onValueChange = { query = it },
+            singleLine = true,
+            leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null, tint = ElectricBlue) },
+            placeholder = { Text(stringResource(R.string.crack_search_hint), style = MaterialTheme.typography.bodyMedium) },
+            shape = MaterialTheme.shapes.small,
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = ElectricBlue,
+                unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant
+            ),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 6.dp)
+                .testTag("crack_search_input")
+        )
+
+        LazyRow(
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 2.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            items(filters) { (key, res) ->
+                FilterChipPill(
+                    label = stringResource(res),
+                    selected = selectedFilter == key,
+                    onClick = { selectedFilter = key }
+                )
+            }
+        }
+
+        Spacer(Modifier.height(4.dp))
+
+        if (isRefreshing && articles.isEmpty()) {
+            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                repeat(3) { ShimmerPulseCard(height = 108.dp) }
+            }
+        } else if (filtered.isEmpty()) {
+            EmptyStateView(
+                title = stringResource(R.string.crack_empty_title),
+                description = stringResource(R.string.crack_empty_desc),
+                icon = Icons.Outlined.Shield,
+                actionLabel = stringResource(R.string.action_refresh),
+                onAction = onRefresh
+            )
+        } else {
+            LazyColumn(
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                items(filtered, key = { it.id }) { report ->
+                    val status = RssParser.inferCrackStatusFromHeadline(report.title, report.summary)
+                    ArticleRowCard(
+                        article = report,
+                        onClick = { onArticleClick(report) },
+                        onBookmark = { onToggleBookmark(report) },
+                        onShare = {
+                            FormatUtils.shareText(context, report.title, "${report.title}\n${report.sourceName}\n${report.url}")
+                        },
+                        extraBadge = { CrackStatusPill(status) }
+                    )
+                }
+            }
+        }
+    }
+}

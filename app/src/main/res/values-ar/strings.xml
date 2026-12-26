@@ -1,0 +1,323 @@
+<resources>
+    <string name="app_name">Carlos Gamer Hub</string>
+    <string name="brand_wordmark">CARLOS GAMER HUB</string>
+    <string name="brand_tagline">العب بذكاء. اضبط أداءك بدقة.</string>
+    <string name="app_version_value">1.0.0</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_news">الأخبار</string>
+    <string name="nav_fps_lab">مختبر FPS</string>
+    <string name="nav_pc_builder">مُجمّع PC</string>
+    <string name="nav_profile">حسابي</string>
+
+    <!-- Common Actions & States -->
+    <string name="action_retry">إعادة المحاولة</string>
+    <string name="action_refresh">تحديث</string>
+    <string name="action_see_all">عرض الكل</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_edit">تعديل</string>
+    <string name="action_add">إضافة</string>
+    <string name="action_compare">مقارنة</string>
+    <string name="action_clear">مسح</string>
+    <string name="action_share">مشاركة</string>
+    <string name="action_bookmark">حفظ المقال</string>
+    <string name="action_bookmarked">محفوظ</string>
+    <string name="action_favorite">مفضلة</string>
+    <string name="action_back">رجوع</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_search">بحث</string>
+    <string name="action_apply">تطبيق</string>
+    <string name="action_open_original">قراءة المقال الأصلي</string>
+    <string name="action_open_store">فتح المتجر الرسمي</string>
+    <string name="action_send_to_fps_lab">إرسال إلى مختبر FPS</string>
+    <string name="label_offline_banner">وضع عدم الاتصال — عرض المحتوى المحفوظ والمخزن مؤقتاً</string>
+    <string name="label_last_updated">آخر تحديث: %1$s</string>
+    <string name="label_not_synced_yet">لم تتم المزامنة بعد — اتصل بالإنترنت لجلب الأخبار المباشرة</string>
+    <string name="label_loading">جاري تحميل المصادر المباشرة…</string>
+    <string name="label_unavailable">غير متوفر</string>
+    <string name="label_unknown">غير معروف</string>
+    <string name="label_source">المصدر</string>
+    <string name="label_published">تاريخ النشر</string>
+    <string name="label_free">مجاني</string>
+    <string name="label_sync_partial">تم تحديث %1$d مصادر (%2$s غير متاح)</string>
+    <string name="label_sync_success">تم تحديث المصادر المباشرة بنجاح</string>
+    <string name="label_sync_failed">تعذر الوصول إلى المصادر. يتم عرض البيانات المخزنة مؤقتاً.</string>
+    <string name="empty_generic_title">لا يوجد محتوى حالياً</string>
+    <string name="empty_feeds_desc">اجلب أحدث المقالات من مصادر الألعاب العامة عند توفر الاتصال.</string>
+
+    <!-- Home Dashboard -->
+    <string name="home_greeting">أهلاً بك يا بطل</string>
+    <string name="home_search_hint">ابحث في الأخبار، الألعاب، العتاد، DRM، والعروض…</string>
+    <string name="home_featured_news">أبرز أخبار الألعاب</string>
+    <string name="home_trending_games">ألعاب مجانية رائجة</string>
+    <string name="home_hardware_news">أحدث أخبار العتاد</string>
+    <string name="home_deals">ألعاب مجانية وعروض</string>
+    <string name="home_crack_watch">تقارير CRACK WATCH</string>
+    <string name="home_quick_tools">أدوات الأداء الاحترافية</string>
+    <string name="home_quick_fps_sub">تقدير تحليلي وفحص عنق الزجاجة</string>
+    <string name="home_quick_builder_sub">فحص التوافق واستهلاك الطاقة</string>
+    <string name="home_recently_viewed">شوهدت مؤخراً</string>
+    <string name="home_saved_favorites">المفضلة والمحفوظات</string>
+    <string name="home_hub_shortcuts">استكشف الأقسام</string>
+
+    <!-- Categories -->
+    <string name="cat_all">الكل</string>
+    <string name="cat_trending">الرائج</string>
+    <string name="cat_pc">الحاسوب</string>
+    <string name="cat_playstation">بلايستيشن</string>
+    <string name="cat_xbox">إكس بوكس</string>
+    <string name="cat_nintendo">نينتندو</string>
+    <string name="cat_steam">ستيم</string>
+    <string name="cat_epic">إيبك جيمز</string>
+    <string name="cat_industry">الصناعة</string>
+    <string name="cat_nvidia">إنفيديا</string>
+    <string name="cat_amd">AMD</string>
+    <string name="cat_intel">إنتل</string>
+    <string name="cat_gpu">بطاقات الشاشة</string>
+    <string name="cat_cpu">المعالجات</string>
+    <string name="cat_motherboard">اللوحات الأم</string>
+    <string name="cat_storage">الرام والتخزين</string>
+    <string name="cat_laptops">اللابتوب</string>
+    <string name="cat_monitors">الشاشات</string>
+    <string name="cat_drivers">التعريفات</string>
+    <string name="cat_drm">حماية DRM</string>
+    <string name="cat_denuvo">دينوفو</string>
+    <string name="cat_preservation">حفظ الألعاب</string>
+    <string name="cat_anti_piracy">مكافحة القرصنة</string>
+
+    <!-- Gaming News -->
+    <string name="news_title">أخبار الألعاب</string>
+    <string name="news_subtitle">صحافة ألعاب مباشرة عبر RSS مع نسب كل خبر لمصدره الأصلي</string>
+    <string name="news_search_hint">تصفية العناوين أو المصادر…</string>
+    <string name="news_empty_title">لا توجد أخبار مخزنة بعد</string>
+    <string name="news_empty_desc">اضغط على تحديث لجلب أحدث العناوين من IGN وPC Gamer وEurogamer وPlayStation Blog وXbox Wire وNintendo Life.</string>
+    <string name="article_summary_label">الملخص</string>
+    <string name="article_attribution_note">تم جلب العنوان والملخص من خلاصة RSS الخاصة بالناشر الأصلي. اضغط أدناه لقراءة القصة الكاملة من المصدر.</string>
+
+    <!-- Crack Watch -->
+    <string name="crack_title">CRACK WATCH</string>
+    <string name="crack_subtitle">تقارير عامة حول DRM ودينوفو ومكافحة القرصنة وحفظ الألعاب</string>
+    <string name="crack_policy_banner">للأخبار والتقارير العامة فقط. لا يقدم Carlos Gamer Hub أي روابط تحميل مقرصنة أو تورنت أو تعليمات لتجاوز الحماية.</string>
+    <string name="crack_search_hint">ابحث عن الألعاب، دينوفو، أو تقارير DRM…</string>
+    <string name="crack_status_cracked">تم كسرها</string>
+    <string name="crack_status_not_cracked">غير مكسورة</string>
+    <string name="crack_status_unconfirmed">غير مؤكد</string>
+    <string name="crack_status_drm_free">بدون DRM</string>
+    <string name="crack_status_unknown">غير معروف</string>
+    <string name="crack_status_note">تعكس الشارات فقط التصريحات الواردة صراحةً في المصدر العام المرتبط. عند عدم التحقق تظهر الحالة كـ غير معروف.</string>
+    <string name="crack_empty_title">لا توجد تقارير DRM مخزنة</string>
+    <string name="crack_empty_desc">اضغط على تحديث لفحص مصادر الصحافة العامة عن أخبار DRM ودينوفو ومكافحة القرصنة وحفظ الألعاب.</string>
+
+    <!-- Hardware News -->
+    <string name="hardware_title">أخبار العتاد</string>
+    <string name="hardware_subtitle">بطاقات الشاشة، المعالجات، التعريفات، الشاشات واللوحات الأم</string>
+    <string name="hardware_empty_title">لا توجد مقالات عتاد مخزنة</string>
+    <string name="hardware_empty_desc">اضغط على تحديث لجلب الأخبار من Tom\'s Hardware وTechPowerUp وVideoCardz وGuru3D.</string>
+
+    <!-- Free Games & Deals -->
+    <string name="deals_title">ألعاب مجانية وعروض</string>
+    <string name="deals_subtitle">هدايا موثقة، تخفيضات ستيم، وألعاب مجانية دائماً</string>
+    <string name="deals_tab_all">الكل</string>
+    <string name="deals_tab_giveaways">هدايا مؤقتة</string>
+    <string name="deals_tab_discounts">تخفيضات</string>
+    <string name="deals_tab_f2p">مجانية دائماً</string>
+    <string name="deal_badge_giveaway">هدية لفترة محدودة</string>
+    <string name="deal_badge_f2p">مجانية دائماً</string>
+    <string name="deal_badge_discount">تخفيض موثق</string>
+    <string name="deal_original_price">السعر الأصلي</string>
+    <string name="deal_sale_price">سعر العرض</string>
+    <string name="deal_end_date">ينتهي في</string>
+    <string name="deal_no_expiry">لم يُبلَّغ عن تاريخ انتهاء من المصدر</string>
+    <string name="deal_empty_title">لا توجد عروض محمّلة بعد</string>
+    <string name="deal_empty_desc">اضغط على تحديث لتحميل العروض الموثقة من GamerPower وCheapShark وFreeToGame.</string>
+
+    <!-- Game Library -->
+    <string name="library_title">مكتبة الألعاب</string>
+    <string name="library_subtitle">قاعدة استكشاف ألعاب PC مدعومة بواجهة FreeToGame العامة</string>
+    <string name="library_search_hint">ابحث عن اسم اللعبة، التصنيف أو الاستوديو…</string>
+    <string name="library_favorites_only">المفضلة</string>
+    <string name="library_min_reqs">الحد الأدنى لمتطلبات التشغيل</string>
+    <string name="library_rec_reqs">المتطلبات الموصى بها</string>
+    <string name="library_rec_unavailable">لا توفر واجهة FreeToGame المتطلبات الموصى بها لذا تم تمييزها كغير متوفرة.</string>
+    <string name="library_opt_guide">نصائح عامة لتحسين الأداء</string>
+    <string name="library_opt_tips">1. حدّث تعريف بطاقة الشاشة إلى أحدث إصدار مستقر.\n2. خفّض الظلال والضباب الحجمي وتتبع الأشعة أولاً لأعلى زيادة في الإطارات.\n3. فعّل وضع DLSS/FSR Quality قبل خفض دقة الإكساءات طالما سعة VRAM كافية.</string>
+    <string name="library_developer">المطوّر</string>
+    <string name="library_publisher">الناشر</string>
+    <string name="library_release_date">تاريخ الإصدار</string>
+    <string name="library_genre">التصنيف</string>
+    <string name="library_platform">المنصة</string>
+    <string name="library_empty_title">لا توجد ألعاب مخزنة بعد</string>
+    <string name="library_empty_desc">اضغط على تحديث لتحميل قائمة ألعاب FreeToGame المجانية.</string>
+
+    <!-- FPS Lab -->
+    <string name="fps_title">مختبر FPS</string>
+    <string name="fps_subtitle">أداة تقدير تحليلي لأداء الحاسوب ومقارنة التجميعات</string>
+    <string name="fps_disclaimer">تقدير تحليلي فقط — يتم حساب القيم بواسطة نموذج رياضي بناءً على فئات المعالجات والبطاقات المنشورة، وليست قياسات ألعاب حقيقية. يختلف الأداء الفعلي حسب محرك اللعبة والتعريفات والحرارة.</string>
+    <string name="fps_config_a">التجميعة A</string>
+    <string name="fps_config_b">التجميعة B</string>
+    <string name="fps_compare_mode">مقارنة تجميعتين</string>
+    <string name="fps_load_setup">استيراد جهازي</string>
+    <string name="fps_select_cpu">المعالج (CPU)</string>
+    <string name="fps_select_gpu">بطاقة الشاشة (GPU)</string>
+    <string name="fps_select_ram">سعة الذاكرة (RAM)</string>
+    <string name="fps_select_res">الدقة</string>
+    <string name="fps_select_preset">جودة الرسومات</string>
+    <string name="fps_select_upscaling">تقنية رفع الدقة</string>
+    <string name="preset_low">منخفضة</string>
+    <string name="preset_medium">متوسطة</string>
+    <string name="preset_high">عالية</string>
+    <string name="preset_ultra">فائقة</string>
+    <string name="fps_est_avg">متوسط FPS التقديري</string>
+    <string name="fps_est_range">النطاق التقديري</string>
+    <string name="fps_bottleneck_label">تحليل عنق الزجاجة</string>
+    <string name="fps_bottleneck_balanced">متوازن بشكل جيد</string>
+    <string name="fps_bottleneck_cpu">محدود بالمعالج (~%1$d%%)</string>
+    <string name="fps_bottleneck_gpu">محدود ببطاقة الشاشة (~%1$d%%)</string>
+    <string name="fps_bottleneck_ram">محدود بالرام (&lt;12 جيجابايت)</string>
+    <string name="fps_bottleneck_missing">اختر المعالج والبطاقة</string>
+    <string name="fps_vram_label">تحليل ذاكرة VRAM</string>
+    <string name="fps_vram_ok">متاح %1$d GB مقابل ~%2$d GB مستهدف (مريح)</string>
+    <string name="fps_vram_tight">متاح %1$d GB مقابل ~%2$d GB مستهدف (ضيق)</string>
+    <string name="fps_vram_exceeded">متاح %1$d GB مقابل ~%2$d GB مستهدف (قد يحدث تقطيع)</string>
+    <string name="fps_vram_unknown">مواصفات VRAM غير متوفرة</string>
+
+    <!-- PC Builder -->
+    <string name="builder_title">مُجمّع PC</string>
+    <string name="builder_subtitle">فحص التوافق والطاقة وحفظ التجميعات بمواصفات رسمية</string>
+    <string name="builder_part_cpu">المعالج</string>
+    <string name="builder_part_gpu">بطاقة الشاشة</string>
+    <string name="builder_part_mb">اللوحة الأم</string>
+    <string name="builder_part_ram">الذاكرة RAM</string>
+    <string name="builder_part_storage">التخزين</string>
+    <string name="builder_part_psu">مزود الطاقة</string>
+    <string name="builder_part_case">صندوق الحاسوب</string>
+    <string name="builder_part_cooler">التبريد</string>
+    <string name="builder_tap_select">اضغط لاختيار القطعة</string>
+    <string name="builder_est_draw">الاستهلاك التقديري</string>
+    <string name="builder_rec_psu">المزود الموصى به</string>
+    <string name="builder_status_ok">متوافق</string>
+    <string name="builder_status_error">مشكلة توافق</string>
+    <string name="builder_save_build">حفظ التجميعة</string>
+    <string name="builder_build_name_hint">اسم التجميعة (مثال: جهاز 1440p)</string>
+    <string name="builder_saved_builds">التجميعات المحفوظة</string>
+    <string name="builder_compare_builds">مقارنة التجميعات</string>
+    <string name="builder_no_saved">لا توجد تجميعات محفوظة بعد. اختر القطع ثم احفظ تجميعتك.</string>
+    <string name="builder_upgrade_title">اقتراح ترقية</string>
+    <string name="builder_spec_note">يعتمد على مواصفات الشركات المنشورة (المقبس، نوع الرام، استهلاك الطاقة، والمقاس). المواصفات غير المدرجة تظهر كغير متوفرة.</string>
+    <string name="issue_cpu_mb_socket">عدم توافق المقبس بين المعالج واللوحة الأم</string>
+    <string name="issue_cpu_mb_ok">مقبس المعالج متوافق مع اللوحة الأم</string>
+    <string name="issue_ram_mb_type">نوع الرام (DDR4/DDR5) لا يطابق اللوحة الأم</string>
+    <string name="issue_ram_mb_ok">نوع الرام متوافق مع اللوحة الأم</string>
+    <string name="issue_ram_cpu_type">جيل الرام غير مدعوم من متحكم الذاكرة في المعالج</string>
+    <string name="issue_case_mb_ff">حجم اللوحة الأم غير متوافق مع الصندوق المختار</string>
+    <string name="issue_case_mb_ok">اللوحة الأم تناسب الصندوق المختار</string>
+    <string name="issue_cooler_socket">المبرّد لا يذكر دعماً لمقبس هذا المعالج</string>
+    <string name="issue_cooler_tdp">استهلاك حرارة المعالج يتجاوز قدرة المبرّد — فكر بتبريد أقوى</string>
+    <string name="issue_psu_insufficient">قدرة مزود الطاقة أقل من الاستهلاك التقديري للنظام</string>
+    <string name="issue_psu_tight">المزود يكفي للاستخدام الأساسي لكنه دون هامش الأمان الموصى به</string>
+    <string name="issue_psu_ok">قدرة مزود الطاقة توفر هامش أمان ممتاز</string>
+    <string name="upgrade_cpu_hint">فكّر في ترقية المعالج لتقليل عنق الزجاجة مع هذه البطاقة على دقة 1080p/1440p.</string>
+    <string name="upgrade_gpu_hint">يملك معالجك قدرة كافية لبطاقة شاشة أقوى عند اللعب بدقات أعلى.</string>
+    <string name="upgrade_ram_hint">الترقية إلى 16 أو 32 جيجابايت تساعد على منع التقطيع في الألعاب الحديثة.</string>
+    <string name="upgrade_psu_hint">فكّر في رفع قدرة مزود الطاقة لتحقيق هامش أمان 35% الموصى به.</string>
+
+    <!-- Benchmark Hub -->
+    <string name="bench_title">مركز الاختبارات</string>
+    <string name="bench_subtitle">سجل نتائج FPS الخاصة بك ومخططات المقارنة</string>
+    <string name="bench_disclaimer">تُعرض فقط القياسات الحقيقية التي أدخلتها بنفسك. لا يتم توليد أي نتائج وهمية.</string>
+    <string name="bench_add_record">تسجيل اختبار</string>
+    <string name="bench_field_game">اسم اللعبة</string>
+    <string name="bench_field_avg">متوسط FPS</string>
+    <string name="bench_field_min">أدنى FPS</string>
+    <string name="bench_field_max">أعلى FPS</string>
+    <string name="bench_field_cpu">المعالج</string>
+    <string name="bench_field_gpu">بطاقة الشاشة</string>
+    <string name="bench_field_notes">ملاحظات (اختياري)</string>
+    <string name="bench_chart_title">مقارنة نتائج FPS المسجلة</string>
+    <string name="bench_empty_title">لا توجد نتائج مسجلة بعد</string>
+    <string name="bench_empty_desc">اضغط على تسجيل اختبار لتدوين نتائج الإطارات الفعلية ومتابعة تطور أدائك.</string>
+
+    <!-- My Setup -->
+    <string name="setup_title">جهازي</string>
+    <string name="setup_subtitle">ملفات مواصفات الحاسوب الشخصي وسجل الترقيات</string>
+    <string name="setup_add_profile">إضافة ملف جهاز</string>
+    <string name="setup_active_badge">الجهاز النشط</string>
+    <string name="setup_set_active">تفعيل</string>
+    <string name="setup_profile_name">اسم الملف</string>
+    <string name="setup_storage">التخزين</string>
+    <string name="setup_monitor">الشاشة</string>
+    <string name="setup_os">نظام التشغيل</string>
+    <string name="setup_motherboard">اللوحة الأم</string>
+    <string name="setup_upgrade_history">سجل الترقيات</string>
+    <string name="setup_add_upgrade">تسجيل ترقية</string>
+    <string name="setup_prev_part">القطعة السابقة</string>
+    <string name="setup_new_part">القطعة الجديدة</string>
+    <string name="setup_empty_title">لم يتم حفظ ملف جهاز</string>
+    <string name="setup_empty_desc">احفظ مواصفات جهازك محلياً لتتبع الترقيات وإرسالها مباشرةً إلى مختبر FPS.</string>
+
+    <!-- Global Search & Favorites -->
+    <string name="search_title">البحث الشامل</string>
+    <string name="search_hint">ابحث في الأخبار، العتاد، Crack Watch، الألعاب، العروض…</string>
+    <string name="search_empty_prompt">اكتب كلمة مفتاحية للبحث في جميع أقسام التطبيق المخزنة.</string>
+    <string name="search_no_results">لم يتم العثور على نتائج لـ \"%1$s\".</string>
+    <string name="favorites_title">المحفوظات والمفضلة</string>
+    <string name="favorites_articles">المقالات المحفوظة</string>
+    <string name="favorites_games">الألعاب المفضلة</string>
+    <string name="favorites_builds">التجميعات المحفوظة</string>
+    <string name="favorites_recent">شوهدت مؤخراً</string>
+    <string name="favorites_empty">لا توجد عناصر محفوظة بعد. احفظ المقالات أو الألعاب أو التجميعات للوصول إليها دون إنترنت.</string>
+
+    <!-- Profile Hub -->
+    <string name="profile_title">مركز التحكم</string>
+    <string name="profile_subtitle">أجهزتك، محفوظاتك، اختباراتك وإعداداتك</string>
+    <string name="profile_saved_count">%1$d محفوظ</string>
+    <string name="profile_builds_count">%1$d تجميعة</string>
+    <string name="profile_benchmarks_count">%1$d اختبار</string>
+    <string name="profile_section_personal">الأدوات الشخصية</string>
+    <string name="profile_section_modules">جميع الأقسام</string>
+    <string name="profile_section_system">التفضيلات</string>
+
+    <!-- Notifications -->
+    <string name="notif_title">الإشعارات</string>
+    <string name="notif_subtitle">اختر التنبيهات التي تهمك</string>
+    <string name="notif_permission_needed">مطلوب إذن الإشعارات على Android 13+ لإرسال التنبيهات.</string>
+    <string name="notif_grant_button">تفعيل الإذن</string>
+    <string name="notif_gaming_title">أخبار الألعاب المهمة</string>
+    <string name="notif_gaming_desc">الإصدارات الكبرى وإعلانات المنصات والصناعة</string>
+    <string name="notif_hardware_title">إعلانات العتاد</string>
+    <string name="notif_hardware_desc">إطلاق بطاقات الشاشة والمعالجات والتعريفات</string>
+    <string name="notif_free_title">هدايا الألعاب المجانية</string>
+    <string name="notif_free_desc">عروض Epic Games وSteam وGOG المجانية لفترة محدودة</string>
+    <string name="notif_deals_title">تنبيهات التخفيضات</string>
+    <string name="notif_deals_desc">تخفيضات المتاجر الرسمية الموثقة</string>
+    <string name="notif_crack_title">تقارير Crack Watch</string>
+    <string name="notif_crack_desc">تحديثات أخبار DRM ودينوفو وحفظ الألعاب</string>
+    <string name="notif_send_test">إرسال إشعار تجريبي</string>
+    <string name="notif_test_sent">تم إرسال الإشعار التجريبي</string>
+    <string name="notif_test_body">الإشعارات مهيّأة وجاهزة لتطبيق CARLOS GAMER HUB.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_language">اللغة</string>
+    <string name="settings_lang_en">English (LTR)</string>
+    <string name="settings_lang_ar">العربية (RTL)</string>
+    <string name="settings_theme">سمة العرض</string>
+    <string name="settings_oled_black">أسود OLED نقي</string>
+    <string name="settings_oled_desc">خلفية سوداء عميقة #05070B لأعلى تباين</string>
+    <string name="settings_data">إدارة البيانات</string>
+    <string name="settings_clear_cache">مسح البيانات المؤقتة</string>
+    <string name="settings_clear_cache_desc">يمسح الخلاصات المخزنة مع الحفاظ على المحفوظات والمفضلة والتجميعات والاختبارات</string>
+    <string name="settings_cache_cleared">تم مسح التخزين المؤقت مع حفظ بياناتك.</string>
+    <string name="settings_offline_info">العمل دون إنترنت</string>
+    <string name="settings_offline_desc">تعمل المحفوظات والألعاب المفضلة والتجميعات وجهازي والاختبارات اليدوية والمقالات المخزنة بدون اتصال.</string>
+    <string name="settings_about">حول CARLOS GAMER HUB</string>
+    <string name="settings_about_desc">تطبيق CARLOS GAMER HUB هو منصة ألعاب أندرويد أصلية ثنائية اللغة تجمع بين صحافة RSS العامة وتقارير DRM وعروض الألعاب المجانية وتقدير FPS التحليلي ومُجمّع PC وسجل الاختبارات المحلي.</string>
+    <string name="settings_privacy">سياسة الخصوصية</string>
+    <string name="settings_privacy_desc">تُحفظ جميع بياناتك الشخصية (الأجهزة، التجميعات، الاختبارات، المحفوظات والتفضيلات) محلياً على جهازك فقط عبر Room وDataStore دون حسابات أو تتبع أو رفع بيانات. تُفتح الروابط الخارجية في متصفحك مباشرةً.</string>
+    <string name="settings_oss">تراخيص المصادر المفتوحة</string>
+    <string name="settings_oss_desc">مبني باستخدام Kotlin وJetpack Compose وMaterial 3 وNavigation Compose وRoom وDataStore وRetrofit وOkHttp وMoshi وCoil.\n\nالمصادر العامة: IGN، PC Gamer، Eurogamer، PlayStation Blog، Xbox Wire، Nintendo Life، Kotaku، Tom\'s Hardware، TechPowerUp، VideoCardz، Guru3D، TorrentFreak، GamerPower API، CheapShark API، وFreeToGame API.</string>
+    <string name="settings_version">إصدار التطبيق</string>
+</resources>
