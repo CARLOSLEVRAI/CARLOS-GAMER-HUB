@@ -169,7 +169,7 @@ class MainActivity : ComponentActivity() {
                 languageCode = prefs.languageCode,
                 oledBlack = prefs.oledBlack
             ) {
-                CarlosGamerHubRoot(mainVm = mainVm, toolsVm = toolsVm)
+                CarlosGamerHubRoot(mainVm = mainVm, toolsVm = toolsVm, forumVm = forumVm)
             }
         }
     }
@@ -178,7 +178,8 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun CarlosGamerHubRoot(
     mainVm: MainViewModel,
-    toolsVm: ToolsViewModel
+    toolsVm: ToolsViewModel,
+    forumVm: ForumViewModel
 ) {
     val navController = rememberNavController()
     val backStack by navController.currentBackStackEntryAsState()
@@ -213,19 +214,19 @@ private fun CarlosGamerHubRoot(
     val builderState by toolsVm.builderState.collectAsStateWithLifecycle()
     val savedBuilds by toolsVm.savedBuilds.collectAsStateWithLifecycle()
     val benchmarks by toolsVm.benchmarks.collectAsStateWithLifecycle()
-            val setups by toolsVm.setups.collectAsStateWithLifecycle()
-            val upgrades by toolsVm.upgradeHistory.collectAsStateWithLifecycle()
+    val setups by toolsVm.setups.collectAsStateWithLifecycle()
+    val upgrades by toolsVm.upgradeHistory.collectAsStateWithLifecycle()
 
-            // Forum state
-            val forumPosts by forumVm.filteredPosts.collectAsStateWithLifecycle()
-            val forumSelectedCategory by forumVm.selectedCategory.collectAsStateWithLifecycle()
-            val forumIsLoading by forumVm.isLoading.collectAsStateWithLifecycle()
-            val forumError by forumVm.errorMessage.collectAsStateWithLifecycle()
+    // Forum state
+    val forumPosts by forumVm.filteredPosts.collectAsStateWithLifecycle()
+    val forumSelectedCategory by forumVm.selectedCategory.collectAsStateWithLifecycle()
+    val forumIsLoading by forumVm.isLoading.collectAsStateWithLifecycle()
+    val forumError by forumVm.errorMessage.collectAsStateWithLifecycle()
 
-            // Profile data from prefs
-            val displayName = prefs.displayName
-            val bio = prefs.bio
-            val profilePicUri = prefs.profilePicUri
+    // Profile data from prefs
+    val displayName = prefs.displayName
+    val bio = prefs.bio
+    val profilePicUri = prefs.profilePicUri
 
     val snackbarHostState = remember { SnackbarHostState() }
     val syncSuccessStr = stringResource(R.string.label_sync_success)

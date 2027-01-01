@@ -477,7 +477,7 @@ private fun NotSignedInBanner() {
 }
 
 @Composable
-private fun formatForumTimestamp(millis: Long): String {
+internal fun formatForumTimestamp(millis: Long): String {
     val context = LocalContext.current
     return remember(millis) {
         val now = System.currentTimeMillis()
