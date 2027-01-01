@@ -22,6 +22,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.ChatBubbleOutline
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Favorite
@@ -68,6 +69,7 @@ import com.example.ui.theme.NeonMagenta
 import com.example.ui.theme.NeonMagentaSubtle
 import com.example.ui.theme.SoftWhite
 import com.example.ui.theme.StatusDanger
+import com.example.ui.theme.StatusSuccess
 import com.example.ui.theme.SunsetOrange
 import com.example.ui.theme.SunsetPink
 import androidx.compose.material3.AlertDialog
@@ -90,7 +92,7 @@ fun ForumScreen(
 
     Scaffold(
         floatingActionButton = {
-            if (isFirebaseConfigured && isSignedIn) {
+            if (isSignedIn) {
                 FloatingActionButton(
                     onClick = onCreatePost,
                     containerColor = NeonMagenta,
@@ -132,9 +134,9 @@ fun ForumScreen(
                 }
             }
 
-            // Firebase setup warning
+            // Mode indicator
             if (!isFirebaseConfigured) {
-                FirebaseSetupBanner()
+                LocalModeBanner()
             } else if (!isSignedIn) {
                 NotSignedInBanner()
             }
@@ -420,6 +422,45 @@ private fun ForumPostCard(
                     )
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun LocalModeBanner() {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp),
+        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(containerColor = StatusSuccess.copy(alpha = 0.1f))
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Icon(
+                    Icons.Outlined.CheckCircle,
+                    contentDescription = null,
+                    tint = StatusSuccess,
+                    modifier = Modifier.size(20.dp)
+                )
+                Text(
+                    text = "Local Mode Active",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = StatusSuccess
+                )
+            }
+            Text(
+                text = "Posts are stored on your device. Works offline!",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }

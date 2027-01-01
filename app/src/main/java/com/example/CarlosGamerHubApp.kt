@@ -71,7 +71,9 @@ class AppContainer(app: Application) {
         setupDao = database.setupDao()
     )
 
-    val forumRepository: ForumRepository = ForumRepository()
+    val forumRepository: ForumRepository = ForumRepository(
+        localForumDao = database.localForumDao()
+    )
 }
 
 class CarlosGamerHubApp : Application() {

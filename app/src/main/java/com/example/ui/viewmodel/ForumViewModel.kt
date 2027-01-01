@@ -24,7 +24,7 @@ class ForumViewModel(
     val isSignedIn: Boolean = forumRepo.isSignedIn
 
     init {
-        // Auto sign-in anonymously when ViewModel is created
+        // Auto sign-in anonymously only when Firebase is configured
         if (isFirebaseConfigured && !isSignedIn) {
             viewModelScope.launch {
                 forumRepo.signInAnonymously()

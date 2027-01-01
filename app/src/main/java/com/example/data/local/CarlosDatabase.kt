@@ -16,9 +16,10 @@ import androidx.room.RoomDatabase
         UpgradeHistoryEntity::class,
         RecentlyViewedEntity::class,
         NewsSourceEntity::class,
-        SearchHistoryEntity::class
+        SearchHistoryEntity::class,
+        LocalForumEntity::class
     ],
-    version = 2,
+    version = 3,
     exportSchema = false
 )
 abstract class CarlosDatabase : RoomDatabase() {
@@ -31,6 +32,7 @@ abstract class CarlosDatabase : RoomDatabase() {
     abstract fun recentlyViewedDao(): RecentlyViewedDao
     abstract fun newsSourceDao(): NewsSourceDao
     abstract fun searchHistoryDao(): SearchHistoryDao
+    abstract fun localForumDao(): LocalForumDao
 
     companion object {
         @Volatile
