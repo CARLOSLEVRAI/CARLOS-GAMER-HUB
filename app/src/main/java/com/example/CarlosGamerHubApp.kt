@@ -7,6 +7,7 @@ import com.example.data.remote.CheapSharkApi
 import com.example.data.remote.FreeToGameApi
 import com.example.data.remote.GamerPowerApi
 import com.example.data.repository.ContentRepository
+import com.example.data.repository.ForumRepository
 import com.example.data.repository.LocalToolsRepository
 import com.example.data.repository.NetworkMonitor
 import com.example.util.NotificationHelper
@@ -69,6 +70,8 @@ class AppContainer(app: Application) {
         benchmarkDao = database.benchmarkDao(),
         setupDao = database.setupDao()
     )
+
+    val forumRepository: ForumRepository = ForumRepository()
 }
 
 class CarlosGamerHubApp : Application() {

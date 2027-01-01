@@ -306,6 +306,19 @@ class MainViewModel(
         viewModelScope.launch { contentRepo.clearCache() }
     }
 
+    // Profile management
+    fun setDisplayName(name: String) {
+        viewModelScope.launch { prefsRepo.setDisplayName(name) }
+    }
+
+    fun setBio(bio: String) {
+        viewModelScope.launch { prefsRepo.setBio(bio) }
+    }
+
+    fun setProfilePicUri(uri: String) {
+        viewModelScope.launch { prefsRepo.setProfilePicUri(uri) }
+    }
+
     class Factory(
         private val contentRepo: ContentRepository,
         private val prefsRepo: PreferencesRepository,

@@ -83,9 +83,12 @@ import com.example.ui.navigation.Routes
 import com.example.ui.screens.ArticleDetailScreen
 import com.example.ui.screens.BenchmarkHubScreen
 import com.example.ui.screens.CrackWatchScreen
+import com.example.ui.screens.CreatePostScreen
 import com.example.ui.screens.DealDetailScreen
 import com.example.ui.screens.DealsScreen
 import com.example.ui.screens.FavoritesScreen
+import com.example.ui.screens.ForumPostDetailScreen
+import com.example.ui.screens.ForumScreen
 import com.example.ui.screens.FpsLabScreen
 import com.example.ui.screens.GameDetailScreen
 import com.example.ui.screens.GameLibraryScreen
@@ -96,6 +99,7 @@ import com.example.ui.screens.MySetupScreen
 import com.example.ui.screens.NewsScreen
 import com.example.ui.screens.NotificationsScreen
 import com.example.ui.screens.PcBuilderScreen
+import com.example.ui.screens.ProfileEditScreen
 import com.example.ui.screens.ProfileScreen
 import com.example.ui.screens.SettingsScreen
 import com.example.ui.screens.SourceManagerScreen
@@ -112,6 +116,7 @@ import com.example.ui.theme.NeonMagentaSubtle
 import com.example.ui.theme.SoftWhite
 import com.example.ui.theme.SunsetOrange
 import com.example.ui.theme.SunsetPink
+import com.example.ui.viewmodel.ForumViewModel
 import com.example.ui.viewmodel.MainViewModel
 import com.example.ui.viewmodel.ToolsViewModel
 import java.net.URLDecoder
@@ -153,6 +158,9 @@ class MainActivity : ComponentActivity() {
             )
             val toolsVm: ToolsViewModel = viewModel(
                 factory = ToolsViewModel.Factory(appContainer.toolsRepository)
+            )
+            val forumVm: ForumViewModel = viewModel(
+                factory = ForumViewModel.Factory(appContainer.forumRepository)
             )
 
             val prefs by mainVm.preferences.collectAsStateWithLifecycle()
@@ -205,8 +213,19 @@ private fun CarlosGamerHubRoot(
     val builderState by toolsVm.builderState.collectAsStateWithLifecycle()
     val savedBuilds by toolsVm.savedBuilds.collectAsStateWithLifecycle()
     val benchmarks by toolsVm.benchmarks.collectAsStateWithLifecycle()
-    val setups by toolsVm.setups.collectAsStateWithLifecycle()
-    val upgrades by toolsVm.upgradeHistory.collectAsStateWithLifecycle()
+            val setups by toolsVm.setups.collectAsStateWithLifecycle()
+            val upgrades by toolsVm.upgradeHistory.collectAsStateWithLifecycle()
+
+            // Forum state
+            val forumPosts by forumVm.filteredPosts.collectAsStateWithLifecycle()
+            val forumSelectedCategory by forumVm.selectedCategory.collectAsStateWithLifecycle()
+            val forumIsLoading by forumVm.isLoading.collectAsStateWithLifecycle()
+            val forumError by forumVm.errorMessage.collectAsStateWithLifecycle()
+
+            // Profile data from prefs
+            val displayName = prefs.displayName
+            val bio = prefs.bio
+            val profilePicUri = prefs.profilePicUri
 
     val snackbarHostState = remember { SnackbarHostState() }
     val syncSuccessStr = stringResource(R.string.label_sync_success)
@@ -353,6 +372,7 @@ private fun CarlosGamerHubRoot(
                                     isRefreshing = isRefreshing,
                                     lastSyncMillis = prefs.lastNewsSync,
                                     languageCode = prefs.languageCode,
+                                    displayName = displayName,
                                     onRefresh = mainVm::refreshAll,
                                     onOpenSearch = { navController.navigate(Routes.GLOBAL_SEARCH) },
                                     onOpenNotifications = { navController.navigate(Routes.NOTIFICATIONS) },
@@ -421,6 +441,9 @@ private fun CarlosGamerHubRoot(
 
                             composable(Routes.PROFILE) {
                                 ProfileScreen(
+                                    displayName = displayName,
+                                    bio = bio,
+                                    profilePicUri = profilePicUri,
                                     savedCount = bookmarkedArticles.size + favoriteGames.size,
                                     buildsCount = savedBuilds.size,
                                     benchmarksCount = benchmarks.size,
@@ -435,7 +458,9 @@ private fun CarlosGamerHubRoot(
                                     onOpenLibrary = { navController.navigate(Routes.GAME_LIBRARY) },
                                     onOpenSourceManager = { navController.navigate(Routes.SOURCE_MANAGER) },
                                     onOpenNotifications = { navController.navigate(Routes.NOTIFICATIONS) },
-                                    onOpenSettings = { navController.navigate(Routes.SETTINGS) }
+                                    onOpenSettings = { navController.navigate(Routes.SETTINGS) },
+                                    onOpenEditProfile = { navController.navigate(Routes.PROFILE_EDIT) },
+                                    onOpenForum = { navController.navigate(Routes.FORUM) }
                                 )
                             }
 
@@ -594,6 +619,97 @@ private fun CarlosGamerHubRoot(
                                     onOpenNotifications = { navController.navigate(Routes.NOTIFICATIONS) },
                                     onOpenSourceManager = { navController.navigate(Routes.SOURCE_MANAGER) },
                                     onClearCache = mainVm::clearCache
+                                )
+                            }
+
+                            // Profile Edit Screen
+                            composable(Routes.PROFILE_EDIT) {
+                                ProfileEditScreen(
+                                    currentName = displayName,
+                                    currentBio = bio,
+                                    currentPicUri = profilePicUri,
+                                    onBack = { navController.popBackStack() },
+                                    onSave = { name, newBio, picUri ->
+                                        mainVm.setDisplayName(name)
+                                        mainVm.setBio(newBio)
+                                        mainVm.setProfilePicUri(picUri)
+                                        navController.popBackStack()
+                                    }
+                                )
+                            }
+
+                            // Forum Screen
+                            composable(Routes.FORUM) {
+                                ForumScreen(
+                                    posts = forumPosts,
+                                    selectedCategory = forumSelectedCategory,
+                                    isFirebaseConfigured = forumVm.isFirebaseConfigured,
+                                    isSignedIn = forumVm.isSignedIn,
+                                    isLoading = forumIsLoading,
+                                    onBack = { navController.popBackStack() },
+                                    onSelectCategory = forumVm::selectCategory,
+                                    onCreatePost = { navController.navigate(Routes.FORUM_CREATE_POST) },
+                                    onPostClick = { post ->
+                                        navController.navigate(Routes.forumPostDetail(post.id))
+                                    },
+                                    onToggleLike = forumVm::toggleLike,
+                                    onDeletePost = forumVm::deletePost
+                                )
+                            }
+
+                            // Create Post Screen
+                            composable(Routes.FORUM_CREATE_POST) {
+                                CreatePostScreen(
+                                    isLoading = forumIsLoading,
+                                    onBack = { navController.popBackStack() },
+                                    onSubmit = { title, content, imageUrl, category ->
+                                        forumVm.createPost(
+                                            title = title,
+                                            content = content,
+                                            imageUrl = imageUrl,
+                                            category = category,
+                                            authorName = displayName,
+                                            authorPicUri = profilePicUri
+                                        )
+                                        navController.popBackStack()
+                                    }
+                                )
+                            }
+
+                            // Forum Post Detail Screen
+                            composable(
+                                route = Routes.FORUM_POST_DETAIL,
+                                arguments = listOf(navArgument("postId") { type = NavType.StringType })
+                            ) { entry ->
+                                val postId = entry.arguments?.getString("postId").orEmpty()
+                                val post = forumPosts.find { it.id == postId }
+                                val postComments by forumVm.comments.collectAsStateWithLifecycle()
+
+                                // Start observing comments for this post
+                                LaunchedEffect(postId) {
+                                    forumVm.setViewingPost(postId)
+                                }
+
+                                // Cleanup when leaving
+                                androidx.compose.runtime.DisposableEffect(Unit) {
+                                    onDispose { forumVm.setViewingPost(null) }
+                                }
+
+                                ForumPostDetailScreen(
+                                    post = post,
+                                    comments = postComments,
+                                    isSignedIn = forumVm.isSignedIn,
+                                    isLoading = forumIsLoading,
+                                    authorName = displayName,
+                                    authorPicUri = profilePicUri,
+                                    onBack = { navController.popBackStack() },
+                                    onToggleLike = { post?.let { forumVm.toggleLike(it) } },
+                                    onAddComment = { text ->
+                                        forumVm.addComment(postId, text, displayName, profilePicUri)
+                                    },
+                                    onDeleteComment = { commentId ->
+                                        forumVm.deleteComment(postId, commentId)
+                                    }
                                 )
                             }
 
