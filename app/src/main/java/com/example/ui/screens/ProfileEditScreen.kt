@@ -188,8 +188,10 @@ fun ProfileEditScreen(
                     Button(
                         onClick = {
                             val uri = createTempImageUri(context)
-                            cameraUri = uri
-                            cameraLauncher.launch(uri)
+                            if (uri != null) {
+                                cameraUri = uri
+                                cameraLauncher.launch(uri)
+                            }
                         },
                         colors = ButtonDefaults.buttonColors(
                             containerColor = ElectricBlueSubtle,
@@ -326,11 +328,19 @@ fun ProfileEditScreen(
     }
 }
 
-private fun createTempImageUri(context: android.content.Context): Uri {
-    val file = java.io.File(context.cacheDir, "profile_pic_${System.currentTimeMillis()}.jpg")
-    return androidx.core.content.FileProvider.getUriForFile(
-        context,
-        "${context.packageName}.fileprovider",
-        file
-    )
+private fun createTempImageUri(context: android.content.Context): Uri? {
+    return try {
+        val cacheDir = context.cacheDir
+        if (!cacheDir.exists()) {
+            cacheDir.mkdirs()
+        }
+        val file = java.io.File(cacheDir, "profile_pic_${System.currentTimeMillis()}.jpg")
+        androidx.core.content.FileProvider.getUriForFile(
+            context,
+            "${context.packageName}.fileprovider",
+            file
+        )
+    } catch (e: Exception) {
+        null
+    }
 }
