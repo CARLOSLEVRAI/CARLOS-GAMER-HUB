@@ -1,0 +1,76 @@
+{
+  "project_info": {
+    "project_number": "766645538978",
+    "project_id": "gen-lang-client-0843159867",
+    "storage_bucket": "gen-lang-client-0843159867.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:766645538978:android:7a06d56a2eed482eda47fb",
+        "android_client_info": {
+          "package_name": "carlosgamerhu.b"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "766645538978-r26ru2i32rj34m8ug7o407begpk5odeb.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDDT9KMfLceCa2wBpHKCdB2YcjGNZ9SNQA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "766645538978-r26ru2i32rj34m8ug7o407begpk5odeb.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:766645538978:android:4ebd6859bc956978da47fb",
+        "android_client_info": {
+          "package_name": "com.aistudio.nexora.qvztkm"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "766645538978-d3q5lnd1r0lfjb4mr1jl9451a630rsmr.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.nexora.qvztkm",
+            "certificate_hash": "4d758bfed0a023a92ca5d940e97ad4b7da4c7604"
+          }
+        },
+        {
+          "client_id": "766645538978-r26ru2i32rj34m8ug7o407begpk5odeb.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDDT9KMfLceCa2wBpHKCdB2YcjGNZ9SNQA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "766645538978-r26ru2i32rj34m8ug7o407begpk5odeb.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
