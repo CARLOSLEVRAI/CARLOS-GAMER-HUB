@@ -19,6 +19,10 @@ object Routes {
     const val NOTIFICATIONS = "notifications"
     const val SETTINGS = "settings"
     const val SOURCE_MANAGER = "source_manager"
+    const val FORUM = "forum"
+    const val FORUM_POST_DETAIL = "forum_post_detail/{postId}"
+    const val FORUM_CREATE_POST = "forum_create_post"
+    const val PROFILE_EDIT = "profile_edit"
 
     const val ARTICLE_DETAIL = "article_detail/{articleId}"
     const val DEAL_DETAIL = "deal_detail/{dealId}"
@@ -27,6 +31,7 @@ object Routes {
     fun articleDetail(id: String) = "article_detail/$id"
     fun dealDetail(id: String) = "deal_detail/$id"
     fun gameDetail(id: String) = "game_detail/$id"
+    fun forumPostDetail(postId: String) = "forum_post_detail/$postId"
 
     val bottomNavRoutes = setOf(HOME, NEWS, FPS_LAB, PC_BUILDER, PROFILE)
 }

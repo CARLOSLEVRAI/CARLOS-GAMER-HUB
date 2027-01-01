@@ -111,6 +111,7 @@ fun HomeScreen(
     isRefreshing: Boolean,
     lastSyncMillis: Long,
     languageCode: String,
+    displayName: String = "Commander",
     onRefresh: () -> Unit,
     onOpenSearch: () -> Unit,
     onOpenNotifications: () -> Unit,
@@ -170,7 +171,7 @@ fun HomeScreen(
                                 overflow = TextOverflow.Ellipsis
                             )
                             Text(
-                                text = stringResource(R.string.home_greeting),
+                                text = "Welcome back, $displayName",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = SunsetPink,
                                 fontWeight = FontWeight.SemiBold,

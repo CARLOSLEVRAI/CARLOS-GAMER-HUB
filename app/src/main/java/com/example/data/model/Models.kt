@@ -126,5 +126,9 @@ data class UserPreferences(
     val lastHardwareSync: Long = 0L,
     val lastCrackSync: Long = 0L,
     val lastDealsSync: Long = 0L,
-    val lastGamesSync: Long = 0L
+    val lastGamesSync: Long = 0L,
+    // Profile fields
+    val displayName: String = "Commander",
+    val bio: String = "",
+    val profilePicUri: String = ""
 )

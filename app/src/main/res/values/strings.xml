@@ -370,4 +370,65 @@
     <string name="settings_oss">Open-Source Acknowledgements</string>
     <string name="settings_oss_desc">Built with Kotlin, Jetpack Compose, Material 3, Navigation Compose, Room, DataStore, Retrofit, OkHttp, Moshi, and Coil.\n\nVerified Public Data Providers: IGN, PC Gamer, Eurogamer, GameSpot, Polygon, Kotaku, Rock Paper Shotgun, VGC, Game Developer, The Verge Gaming, PlayStation Blog, Nintendo Life, DSOGaming, Google News RSS, NVIDIA Newsroom &amp; Blog, AMD Press Releases, Intel Newsroom, Tom\'s Hardware, TechPowerUp, Wccftech, TechSpot, Ars Technica, Phoronix, TorrentFreak, GamerPower API, CheapShark API, and FreeToGame API.\n\nDisabled by default due to upstream access limits: Xbox Wire direct (HTTP 403), VideoCardz (HTTP 403), Guru3D (HTTP 404).</string>
     <string name="settings_version">App Version</string>
+
+    <!-- Profile Edit -->
+    <string name="profile_edit_title">Edit Profile</string>
+    <string name="profile_edit_name_label">Display Name</string>
+    <string name="profile_edit_name_hint">Your gamer name</string>
+    <string name="profile_edit_bio_label">Bio</string>
+    <string name="profile_edit_bio_hint">Tell the community about you and your rig</string>
+    <string name="profile_edit_pic_title">Profile Picture</string>
+    <string name="profile_edit_pic_gallery">Choose from Gallery</string>
+    <string name="profile_edit_pic_camera">Take a Photo</string>
+    <string name="profile_edit_pic_remove">Remove Photo</string>
+    <string name="profile_edit_save">Save Profile</string>
+    <string name="profile_edit_char_count">%1$d / %2$d</string>
+
+    <!-- Profile Display -->
+    <string name="profile_bio_empty">Tap to add your bio…</string>
+    <string name="profile_edit_button">Edit Profile</string>
+    <string name="profile_posts_count">%1$d Posts</string>
+    <string name="profile_forum_badge">Community Member</string>
+
+    <!-- Community Forum -->
+    <string name="forum_title">Community</string>
+    <string name="forum_subtitle">Share your gaming activity, flex builds, and connect with other players</string>
+    <string name="forum_setup_title">Firebase Community Setup</string>
+    <string name="forum_setup_desc">The community forum uses Firebase to connect you with other Carlos Gamer Hub players in real time.</string>
+    <string name="forum_setup_step1">1. Go to console.firebase.google.com</string>
+    <string name="forum_setup_step2">2. Create a new project (or use existing)</string>
+    <string name="forum_setup_step3">3. Enable Authentication (Google or Anonymous)</string>
+    <string name="forum_setup_step4">4. Enable Firestore Database</string>
+    <string name="forum_setup_step5">5. Download google-services.json into app/</string>
+    <string name="forum_setup_step6">6. Rebuild and run the app</string>
+    <string name="forum_not_signed_in">Sign in to post and interact with the community</string>
+    <string name="forum_sign_in">Sign In</string>
+    <string name="forum_anon_sign_in">Continue as Guest</string>
+    <string name="forum_create_post">New Post</string>
+    <string name="forum_post_title_hint">Post title…</string>
+    <string name="forum_post_content_hint">Share your gaming moment, setup, benchmark, or question…</string>
+    <string name="forum_post_image_hint">Image URL (optional)</string>
+    <string name="forum_post_submit">Publish</string>
+    <string name="forum_category">Category</string>
+    <string name="forum_cat_general">General</string>
+    <string name="forum_cat_flex">Flex / Wins</string>
+    <string name="forum_cat_help">Help</string>
+    <string name="forum_cat_discussion">Discussion</string>
+    <string name="forum_cat_setup">My Setup</string>
+    <string name="forum_cat_benchmark">Benchmarks</string>
+    <string name="forum_filter_all">All</string>
+    <string name="forum_empty_title">No posts yet</string>
+    <string name="forum_empty_desc">Be the first to share something with the community!</string>
+    <string name="forum_post_detail_title">Post</string>
+    <string name="forum_comment_hint">Write a comment…</string>
+    <string name="forum_send_comment">Send</string>
+    <string name="forum_no_comments">No comments yet. Start the conversation!</string>
+    <string name="forum_likes_count">%1$d likes</string>
+    <string name="forum_comments_count">%1$d comments</string>
+    <string name="forum_delete_confirm">Delete this post?</string>
+    <string name="forum_delete_comment_confirm">Delete this comment?</string>
+    <string name="forum_just_now">Just now</string>
+    <string name="forum_minutes_ago">%1$d min ago</string>
+    <string name="forum_hours_ago">%1$d hours ago</string>
+    <string name="forum_days_ago">%1$d days ago</string>
 </resources>

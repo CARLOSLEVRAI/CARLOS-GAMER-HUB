@@ -29,6 +29,9 @@ class PreferencesRepository(private val context: Context) {
         val LAST_CRACK_SYNC = longPreferencesKey("last_crack_sync")
         val LAST_DEALS_SYNC = longPreferencesKey("last_deals_sync")
         val LAST_GAMES_SYNC = longPreferencesKey("last_games_sync")
+        val DISPLAY_NAME = stringPreferencesKey("display_name")
+        val BIO = stringPreferencesKey("bio")
+        val PROFILE_PIC_URI = stringPreferencesKey("profile_pic_uri")
     }
 
     val preferences: Flow<UserPreferences> = context.dataStore.data.map { prefs ->
@@ -44,7 +47,10 @@ class PreferencesRepository(private val context: Context) {
             lastHardwareSync = prefs[Keys.LAST_HARDWARE_SYNC] ?: 0L,
             lastCrackSync = prefs[Keys.LAST_CRACK_SYNC] ?: 0L,
             lastDealsSync = prefs[Keys.LAST_DEALS_SYNC] ?: 0L,
-            lastGamesSync = prefs[Keys.LAST_GAMES_SYNC] ?: 0L
+            lastGamesSync = prefs[Keys.LAST_GAMES_SYNC] ?: 0L,
+            displayName = prefs[Keys.DISPLAY_NAME] ?: "Commander",
+            bio = prefs[Keys.BIO] ?: "",
+            profilePicUri = prefs[Keys.PROFILE_PIC_URI] ?: ""
         )
     }
 
@@ -89,6 +95,25 @@ class PreferencesRepository(private val context: Context) {
             crack?.let { prefs[Keys.LAST_CRACK_SYNC] = it }
             deals?.let { prefs[Keys.LAST_DEALS_SYNC] = it }
             games?.let { prefs[Keys.LAST_GAMES_SYNC] = it }
+        }
+    }
+
+    suspend fun setDisplayName(name: String) {
+        context.dataStore.edit { prefs ->
+            val trimmed = name.trim().take(40)
+            prefs[Keys.DISPLAY_NAME] = trimmed.ifEmpty { "Commander" }
+        }
+    }
+
+    suspend fun setBio(bio: String) {
+        context.dataStore.edit { prefs ->
+            prefs[Keys.BIO] = bio.trim().take(200)
+        }
+    }
+
+    suspend fun setProfilePicUri(uri: String) {
+        context.dataStore.edit { prefs ->
+            prefs[Keys.PROFILE_PIC_URI] = uri
         }
     }
 }
