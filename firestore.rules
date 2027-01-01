@@ -1,0 +1,44 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Forum posts collection
+    match /forum_posts/{postId} {
+      // Anyone can read posts
+      allow read: if true;
+      
+      // Only authenticated users can create posts
+      allow create: if request.auth != null;
+      
+      // Only the author can update or delete their posts
+      allow update, delete: if request.auth != null 
+        && request.auth.uid == resource.data.authorId;
+      
+      // Comments subcollection
+      match /comments/{commentId} {
+        // Anyone can read comments
+        allow read: if true;
+        
+        // Only authenticated users can create comments
+        allow create: if request.auth != null;
+        
+        // Only the author can delete their comments
+        allow update, delete: if request.auth != null 
+          && request.auth.uid == resource.data.authorId;
+      }
+    }
+    
+    // User profiles collection (for future use)
+    match /users/{userId} {
+      // Users can read their own profile
+      allow read: if request.auth != null && request.auth.uid == userId;
+      
+      // Users can create and update their own profile
+      allow create, update: if request.auth != null && request.auth.uid == userId;
+      
+      // Only the user can delete their profile
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}

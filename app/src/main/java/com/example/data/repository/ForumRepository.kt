@@ -45,6 +45,17 @@ class ForumRepository {
         get() = try { auth?.currentUser?.displayName } catch (_: Exception) { null }
 
     /**
+     * Sign in anonymously if not already signed in.
+     * This allows users to post without creating an account.
+     */
+    suspend fun signInAnonymously(): Result<Unit> = runCatching {
+        val firebaseAuth = auth ?: throw IllegalStateException("Firebase not configured")
+        if (firebaseAuth.currentUser == null) {
+            firebaseAuth.signInAnonymously().await()
+        }
+    }
+
+    /**
      * Real-time feed of forum posts, newest first.
      */
     fun observePosts(): Flow<List<ForumPost>> = callbackFlow {

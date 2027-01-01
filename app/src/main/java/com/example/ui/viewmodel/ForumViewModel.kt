@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.launch
 
 class ForumViewModel(
     private val forumRepo: ForumRepository
@@ -21,6 +22,15 @@ class ForumViewModel(
 
     val isFirebaseConfigured: Boolean = forumRepo.isFirebaseConfigured
     val isSignedIn: Boolean = forumRepo.isSignedIn
+
+    init {
+        // Auto sign-in anonymously when ViewModel is created
+        if (isFirebaseConfigured && !isSignedIn) {
+            viewModelScope.launch {
+                forumRepo.signInAnonymously()
+            }
+        }
+    }
 
     val posts: StateFlow<List<ForumPost>> = forumRepo.observePosts()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
